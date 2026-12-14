@@ -695,7 +695,8 @@
         </figure>
 
         <!-- Thumbnails Strip (1 Row, Horizontal Swipe if > 6 Photos) -->
-        <div id="mobileGalleryThumbs" class="flex items-center gap-2 overflow-x-auto no-scrollbar py-1.5 px-1 snap-x">
+        <div id="mobileGalleryThumbs"
+          class="relative flex items-center gap-2 overflow-x-auto no-scrollbar py-1.5 px-1 snap-x">
           <!-- Thumbnails populated by JS -->
         </div>
       </div>
@@ -1696,7 +1697,7 @@
                 : 'h-2 w-2 rounded-full bg-slate-300 transition-all cursor-pointer';
             });
           }
-        }, {passive: true});
+        }, { passive: true });
       }
     }
 
@@ -1948,8 +1949,12 @@
         }).join('');
 
         const activeBtn = document.getElementById(`galleryThumbBtn-${index}`);
-        if (activeBtn) {
-          activeBtn.scrollIntoView({behavior: 'smooth', inline: 'center', block: 'nearest'});
+        if (activeBtn && thumbsWrap.scrollWidth > thumbsWrap.clientWidth) {
+          const targetScroll = activeBtn.offsetLeft - (thumbsWrap.clientWidth / 2) + (activeBtn.offsetWidth / 2);
+          thumbsWrap.scrollTo({
+            left: Math.max(0, targetScroll),
+            behavior: 'smooth'
+          });
         }
       }
     }
@@ -2004,14 +2009,14 @@
 
       stage.addEventListener('touchstart', (e) => {
         touchStartX = e.changedTouches[0].screenX;
-      }, {passive: true});
+      }, { passive: true });
 
       stage.addEventListener('touchend', (e) => {
         const diff = e.changedTouches[0].screenX - touchStartX;
         if (Math.abs(diff) > 45) {
           navigateGalleryLightbox(diff < 0 ? 1 : -1);
         }
-      }, {passive: true});
+      }, { passive: true });
     })();
 
     // Filter Fleet Category Tabs
@@ -2059,7 +2064,7 @@
 
       const armadaSection = document.getElementById('armada');
       if (armadaSection) {
-        armadaSection.scrollIntoView({behavior: 'smooth'});
+        armadaSection.scrollIntoView({ behavior: 'smooth' });
       }
     }
 
@@ -2493,7 +2498,7 @@
     });
 
     window.addEventListener('resize', syncHeaderSpacer);
-    window.addEventListener('scroll', updateActiveNavLink, {passive: true});
+    window.addEventListener('scroll', updateActiveNavLink, { passive: true });
 
     // Initialize Application on DOM Load
     document.addEventListener('DOMContentLoaded', () => {
