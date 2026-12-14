@@ -1,0 +1,2509 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>Rental Mobil — Sewa Mobil Terpercaya & Armada Terawat</title>
+  <meta name="description"
+    content="Jasa rental mobil lepas kunci maupun dengan sopir profesional. Armada bersih, terawat, antar jemput stasiun & bandara, layanan 24 jam." />
+
+  <!-- Google Fonts: Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet" />
+
+  <!-- Font Awesome 6 CDN -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          },
+          colors: {
+            navy: {
+              950: '#080D1A',
+              900: '#0F172A',
+              800: '#1E293B',
+              700: '#1E3A8A',
+              600: '#1D4ED8',
+            },
+            amber: {
+              400: '#FBBF24',
+              500: '#F59E0B',
+              600: '#D97706',
+            }
+          },
+          boxShadow: {
+            'soft': '0 12px 32px -6px rgba(15, 23, 42, 0.10)',
+            'card': '0 4px 20px -2px rgba(15, 23, 42, 0.06)',
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- SweetAlert2 CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+  <style>
+    html,
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #F8FAFC;
+      color: #0F172A;
+      max-width: 100%;
+      overflow-x: clip;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: #F1F5F9;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: #CBD5E1;
+      border-radius: 9999px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94A3B8;
+    }
+
+    /* Hide horizontal scrollbar on swipe tracks & category tabs */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Card entry animation */
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .animate-fade-up {
+      animation: fadeUp 0.25s ease-out forwards;
+    }
+
+    /* SweetAlert2 font override */
+    .swal2-popup {
+      font-family: 'Plus Jakarta Sans', sans-serif !important;
+      border-radius: 1.25rem !important;
+    }
+  </style>
+</head>
+
+<body class="bg-slate-50 text-slate-900 antialiased selection:bg-amber-500 selection:text-navy-900">
+
+  <!-- ==================== 1. PERMANENT FIXED NAVBAR (HP & LAPTOP) ==================== -->
+  <header id="siteHeader"
+    class="fixed top-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
+    <!-- Top Dark Utility Bar (Visible on sm/laptop, hidden on compact mobile) -->
+    <div class="hidden sm:block bg-navy-950 text-slate-300 text-xs border-b border-slate-800/80">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-8 flex items-center justify-between gap-2">
+        <div class="flex items-center gap-5 truncate">
+          <a href="tel:+6281234567890"
+            class="inline-flex items-center gap-1.5 hover:text-amber-400 transition-colors shrink-0">
+            <i class="fa-solid fa-phone text-amber-400 text-[10px]"></i>
+            <span class="font-semibold">+62 812-3456-7890</span>
+          </a>
+          <span class="inline-flex items-center gap-1.5 text-slate-400 truncate">
+            <i class="fa-solid fa-location-dot text-amber-400 text-[10px]"></i>
+            <span>Jl. Raya Utama No. 88 • Antar Jemput Stasiun & Bandara</span>
+          </span>
+        </div>
+
+        <div class="flex items-center gap-4 shrink-0">
+          <span class="inline-flex items-center gap-1.5 text-[11px] font-semibold text-emerald-400">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+            Layanan Siaga 24 Jam
+          </span>
+          <span class="text-slate-700">|</span>
+          <div class="flex items-center gap-3 text-slate-300">
+            <a href="https://wa.me/6281234567890" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"
+              class="hover:text-amber-400 transition-colors">
+              <i class="fa-brands fa-whatsapp"></i>
+            </a>
+            <a href="#galeri" aria-label="Galeri" class="hover:text-amber-400 transition-colors">
+              <i class="fa-brands fa-instagram"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Navigation Row -->
+    <div class="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between gap-2 h-[60px] sm:h-16 lg:h-[68px]">
+        <!-- Brand Logo -->
+        <a href="#beranda" onclick="closeMobileMenu()" class="flex items-center gap-2 sm:gap-2.5 group min-w-0">
+          <div
+            class="w-8 h-8 sm:w-10 sm:h-10 rounded-lg bg-navy-900 flex items-center justify-center text-amber-400 shadow-sm group-hover:bg-navy-700 transition-colors shrink-0">
+            <i class="fa-solid fa-car-side text-sm sm:text-lg"></i>
+          </div>
+          <div class="min-w-0 leading-none">
+            <span
+              class="block text-[15px] sm:text-lg xl:text-xl font-extrabold tracking-tight text-navy-900 uppercase truncate">
+              RENTAL<span class="text-amber-500">MOBIL</span>
+            </span>
+            <span
+              class="block text-[8.5px] sm:text-[10px] font-bold text-slate-500 uppercase tracking-[0.11em] sm:tracking-[0.2em] mt-1 truncate">
+              Sewa Armada Terawat
+            </span>
+          </div>
+        </a>
+
+        <!-- Desktop Center Navigation -->
+        <nav
+          class="hidden lg:flex items-center gap-3.5 xl:gap-6 text-[11px] xl:text-xs font-extrabold uppercase tracking-wider text-slate-700 whitespace-nowrap">
+          <a href="#beranda" class="nav-link text-navy-900 border-b-2 border-amber-500 py-1">Beranda</a>
+          <a href="#armada" class="nav-link hover:text-navy-700 py-1 transition-colors">Armada</a>
+          <a href="#paket-layanan" class="nav-link hover:text-navy-700 py-1 transition-colors">Layanan</a>
+          <a href="#galeri" class="nav-link hover:text-navy-700 py-1 transition-colors">Galeri</a>
+          <a href="#syarat" class="nav-link hover:text-navy-700 py-1 transition-colors">Syarat Sewa</a>
+          <a href="#cara-booking" class="nav-link hover:text-navy-700 py-1 transition-colors">Cara Booking</a>
+          <a href="#faq" class="nav-link hover:text-navy-700 py-1 transition-colors">FAQ</a>
+        </nav>
+
+        <!-- Right CTA & Mobile Menu Toggle -->
+        <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+          <button type="button" onclick="openBookingModal(fleetData[1].id)"
+            class="inline-flex items-center justify-center gap-1 sm:gap-1.5 bg-amber-500 hover:bg-amber-600 active:scale-[0.98] text-navy-950 text-[10px] sm:text-xs font-extrabold uppercase tracking-wider px-2.5 sm:px-4 xl:px-5 min-h-[36px] sm:min-h-[40px] rounded-lg shadow-sm transition-all cursor-pointer whitespace-nowrap">
+            <i class="fa-solid fa-bolt"></i>
+            <span>Booking <span class="hidden min-[355px]:inline">Cepat</span></span>
+          </button>
+
+          <button id="mobileMenuBtn" type="button" aria-label="Buka Menu Navigasi" onclick="toggleMobileMenu()"
+            class="lg:hidden w-9 h-9 sm:w-10 sm:h-10 rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 flex items-center justify-center text-navy-900 transition-colors shrink-0">
+            <i id="mobileMenuIcon" class="fa-solid fa-bars text-sm sm:text-base"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Drawer -->
+    <div id="mobileMenuDrawer" class="hidden lg:hidden bg-white border-t border-slate-200 px-3.5 pt-2.5 pb-4 shadow-xl">
+      <nav class="grid grid-cols-2 gap-1.5 text-xs font-bold text-slate-700">
+        <a href="#beranda" onclick="closeMobileMenu()"
+          class="px-3 py-2.5 rounded-lg bg-slate-50 hover:bg-amber-500/10 hover:text-navy-900 flex items-center gap-2.5">
+          <i class="fa-solid fa-house w-4 text-amber-500"></i> Beranda
+        </a>
+        <a href="#armada" onclick="closeMobileMenu()"
+          class="px-3 py-2.5 rounded-lg bg-slate-50 hover:bg-amber-500/10 hover:text-navy-900 flex items-center gap-2.5">
+          <i class="fa-solid fa-car w-4 text-amber-500"></i> Katalog Armada
+        </a>
+        <a href="#paket-layanan" onclick="closeMobileMenu()"
+          class="px-3 py-2.5 rounded-lg bg-slate-50 hover:bg-amber-500/10 hover:text-navy-900 flex items-center gap-2.5">
+          <i class="fa-solid fa-layer-group w-4 text-amber-500"></i> Paket Layanan
+        </a>
+        <a href="#galeri" onclick="closeMobileMenu()"
+          class="px-3 py-2.5 rounded-lg bg-slate-50 hover:bg-amber-500/10 hover:text-navy-900 flex items-center gap-2.5">
+          <i class="fa-solid fa-images w-4 text-amber-500"></i> Galeri Unit
+        </a>
+        <a href="#syarat" onclick="closeMobileMenu()"
+          class="px-3 py-2.5 rounded-lg bg-slate-50 hover:bg-amber-500/10 hover:text-navy-900 flex items-center gap-2.5">
+          <i class="fa-solid fa-file-shield w-4 text-amber-500"></i> Syarat Sewa
+        </a>
+        <a href="#cara-booking" onclick="closeMobileMenu()"
+          class="px-3 py-2.5 rounded-lg bg-slate-50 hover:bg-amber-500/10 hover:text-navy-900 flex items-center gap-2.5">
+          <i class="fa-solid fa-list-check w-4 text-amber-500"></i> Cara Booking
+        </a>
+        <a href="#faq" onclick="closeMobileMenu()"
+          class="col-span-2 px-3 py-2.5 rounded-lg bg-slate-50 hover:bg-amber-500/10 hover:text-navy-900 flex items-center gap-2.5">
+          <i class="fa-solid fa-circle-question w-4 text-amber-500"></i> FAQ Pertanyaan Umum
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Automatic Spacer for Fixed Navbar -->
+  <div id="headerSpacer" class="h-[60px] sm:h-[96px] lg:h-[100px]"></div>
+
+  <!-- ==================== 2. FULL-BLEED HERO + INTEGRATED FILTER BAR ==================== -->
+  <section id="beranda" class="scroll-mt-20 sm:scroll-mt-28 relative bg-navy-950 text-white overflow-hidden">
+    <!-- Full-Bleed Showcase Car Background (Positioned Right on Desktop) -->
+    <div class="absolute inset-0 pointer-events-none select-none">
+      <img src="https://images.unsplash.com/photo-1555215695-3004980ad54e?auto=format&fit=crop&w=1600&q=85"
+        alt="Armada Premium Rental Mobil" onerror="this.style.display='none'"
+        class="w-full h-full object-cover object-center lg:object-right opacity-85" />
+      <!-- Mobile & Tablet Readability Gradient -->
+      <div class="absolute inset-0 bg-gradient-to-b from-navy-950/85 via-navy-950/70 to-navy-950/95 lg:hidden"></div>
+      <!-- Desktop Left-to-Right Navy Gradient (Left crisp for text, Right clear for car) -->
+      <div class="hidden lg:block absolute inset-0 bg-gradient-to-r from-navy-950 via-navy-950/80 to-navy-950/15"></div>
+      <!-- Bottom Vignette for Integrated Filter Bar -->
+      <div class="absolute inset-0 bg-gradient-to-t from-navy-950/90 via-transparent to-navy-950/30"></div>
+    </div>
+
+    <!-- Hero Content & Bottom Docked Search Bar (Tuned for 100% Zoom Laptop Above-the-Fold) -->
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-7 pb-7 sm:pt-10 sm:pb-9 lg:pt-11 lg:pb-9">
+      <!-- Left-Aligned Editorial Copy -->
+      <div class="max-w-xl space-y-3 sm:space-y-4">
+        <div
+          class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 backdrop-blur-xs border border-white/15">
+          <span class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse"></span>
+          <span class="text-[10px] sm:text-xs font-extrabold uppercase tracking-[0.18em] text-amber-400">
+            Armada Terawat • Siap Jalan 24 Jam
+          </span>
+        </div>
+
+        <h1
+          class="text-2xl sm:text-4xl lg:text-[2.85rem] xl:text-[3.1rem] font-extrabold text-white uppercase tracking-tight leading-[1.1]">
+          SEWA MOBIL <br class="hidden sm:inline" />
+          <span class="text-amber-400">NYAMAN & AMAN</span> <br />
+          SETIAP HARI
+        </h1>
+
+        <p class="text-slate-200 text-xs sm:text-sm lg:text-[15px] leading-relaxed">
+          Pilihan lengkap unit keluarga, city car irit, hingga kendaraan VIP untuk perjalanan dinas dan wisata. Tersedia
+          opsi <strong class="text-white">Lepas Kunci</strong> maupun <strong class="text-white">Dengan Sopir</strong>
+          antar-jemput Stasiun & Bandara.
+        </p>
+
+        <!-- Dual Action Buttons -->
+        <div class="grid grid-cols-2 sm:flex sm:flex-row items-stretch sm:items-center gap-2.5 sm:gap-3 pt-0.5">
+          <a href="#armada"
+            class="inline-flex items-center justify-center gap-2 bg-amber-500 hover:bg-amber-600 active:scale-[0.99] text-navy-950 font-extrabold text-[11px] sm:text-xs lg:text-sm uppercase tracking-wider px-4 sm:px-6 py-3 rounded-lg shadow-lg shadow-amber-500/20 transition-all">
+            <span>Lihat Armada</span>
+            <i class="fa-solid fa-arrow-right text-xs"></i>
+          </a>
+
+          <button type="button" onclick="openBookingModal(fleetData[1].id)"
+            class="inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white text-white hover:text-navy-900 border border-white/30 backdrop-blur-xs font-extrabold text-[11px] sm:text-xs lg:text-sm uppercase tracking-wider px-4 sm:px-6 py-2.5 sm:py-3 rounded-lg transition-all cursor-pointer">
+            <span>Booking Cepat</span>
+          </button>
+        </div>
+
+        <!-- Compact Trust Highlights -->
+        <div
+          class="pt-0.5 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[11px] sm:text-xs font-bold text-slate-300">
+          <span class="inline-flex items-center gap-1.5">
+            <i class="fa-solid fa-circle-check text-amber-400"></i> Unit Bersih & Wangi
+          </span>
+          <span class="inline-flex items-center gap-1.5">
+            <i class="fa-solid fa-circle-check text-amber-400"></i> Mulai Rp300rb/24 Jam
+          </span>
+          <span class="inline-flex items-center gap-1.5">
+            <i class="fa-solid fa-circle-check text-amber-400"></i> 6 Pilihan Unit Ready
+          </span>
+        </div>
+      </div>
+
+      <!-- Integrated Horizontal Filter Bar (Inside Bottom of Hero) -->
+      <div
+        class="mt-6 sm:mt-8 lg:mt-9 bg-navy-900/85 backdrop-blur-md text-white rounded-xl sm:rounded-2xl p-3.5 sm:p-4 lg:p-5 shadow-2xl border border-white/15">
+        <div class="flex items-center justify-between gap-2 mb-2.5">
+          <h2 class="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-white flex items-center gap-2">
+            <i class="fa-solid fa-sliders text-amber-400"></i>
+            <span>Cari Armada Pilihan Anda</span>
+          </h2>
+          <button type="button" onclick="resetAllFilters()"
+            class="text-[11px] text-slate-300 hover:text-amber-400 font-semibold inline-flex items-center gap-1 transition-colors cursor-pointer">
+            <span>Reset</span>
+            <i class="fa-solid fa-rotate-right text-[10px]"></i>
+          </button>
+        </div>
+
+        <form onsubmit="handleHeroFilter(event)"
+          class="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-5 gap-2.5 sm:gap-3">
+          <!-- 1. Kategori Mobil -->
+          <div>
+            <label for="heroCategorySelect" class="block text-[10px] sm:text-[11px] font-bold text-slate-300 mb-1">
+              Kategori Mobil
+            </label>
+            <div class="relative">
+              <select id="heroCategorySelect"
+                class="w-full appearance-none bg-white text-navy-900 rounded-lg px-3 py-2 text-base sm:text-sm font-semibold outline-none focus:ring-2 focus:ring-amber-500">
+                <option value="Semua">Semua Kategori</option>
+                <option value="City Car">City Car</option>
+                <option value="MPV Keluarga">MPV Keluarga</option>
+                <option value="VIP & Rombongan">VIP & Rombongan</option>
+              </select>
+              <i
+                class="fa-solid fa-chevron-down text-[10px] text-slate-500 absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+            </div>
+          </div>
+
+          <!-- 2. Paket Layanan -->
+          <div>
+            <label for="heroServiceSelect" class="block text-[10px] sm:text-[11px] font-bold text-slate-300 mb-1">
+              Paket Layanan
+            </label>
+            <div class="relative">
+              <select id="heroServiceSelect"
+                class="w-full appearance-none bg-white text-navy-900 rounded-lg px-3 py-2 text-base sm:text-sm font-semibold outline-none focus:ring-2 focus:ring-amber-500">
+                <option value="Lepas Kunci">Lepas Kunci</option>
+                <option value="Mobil + Sopir">Mobil + Sopir</option>
+              </select>
+              <i
+                class="fa-solid fa-chevron-down text-[10px] text-slate-500 absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+            </div>
+          </div>
+
+          <!-- 3. Transmisi -->
+          <div>
+            <label for="heroTransmissionSelect" class="block text-[10px] sm:text-[11px] font-bold text-slate-300 mb-1">
+              Transmisi
+            </label>
+            <div class="relative">
+              <select id="heroTransmissionSelect"
+                class="w-full appearance-none bg-white text-navy-900 rounded-lg px-3 py-2 text-base sm:text-sm font-semibold outline-none focus:ring-2 focus:ring-amber-500">
+                <option value="Semua">Semua Transmisi</option>
+                <option value="Matic">Matic</option>
+                <option value="Manual">Manual</option>
+              </select>
+              <i
+                class="fa-solid fa-chevron-down text-[10px] text-slate-500 absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+            </div>
+          </div>
+
+          <!-- 4. Maksimal Tarif -->
+          <div>
+            <label for="heroMaxPriceSelect" class="block text-[10px] sm:text-[11px] font-bold text-slate-300 mb-1">
+              Maks. Tarif / Hari
+            </label>
+            <div class="relative">
+              <select id="heroMaxPriceSelect"
+                class="w-full appearance-none bg-white text-navy-900 rounded-lg px-3 py-2 text-base sm:text-sm font-semibold outline-none focus:ring-2 focus:ring-amber-500">
+                <option value="all">Semua Tarif</option>
+                <option value="350000">Maks. Rp350rb</option>
+                <option value="550000">Maks. Rp550rb</option>
+                <option value="1200000">Maks. Rp1,2jt</option>
+              </select>
+              <i
+                class="fa-solid fa-chevron-down text-[10px] text-slate-500 absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+            </div>
+          </div>
+
+          <!-- 5. Search Button -->
+          <div class="col-span-2 lg:col-span-1 flex flex-col justify-end">
+            <button type="submit"
+              class="w-full min-h-[40px] bg-amber-500 hover:bg-amber-600 active:scale-[0.99] text-navy-950 font-extrabold text-xs sm:text-sm uppercase tracking-wider px-4 py-2 rounded-lg shadow-md transition-all cursor-pointer flex items-center justify-center gap-2">
+              <i class="fa-solid fa-magnifying-glass"></i>
+              <span>Cari Mobil</span>
+            </button>
+          </div>
+        </form>
+
+        <div class="mt-2 flex items-center justify-between text-[11px] text-slate-300">
+          <span>Mode Layanan: <strong id="activeServiceText" class="text-amber-400">Lepas Kunci</strong></span>
+          <span class="text-slate-300">Siaga Antar Jemput 24 Jam</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 3. KATALOG ARMADA (HORIZONTAL SWIPE + PREV/NEXT ARROWS) ==================== -->
+  <section id="armada" class="scroll-mt-20 sm:scroll-mt-28 py-10 sm:py-14 lg:py-16 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Centered Flanked Section Title -->
+      <div class="text-center mb-5 sm:mb-8">
+        <div class="flex items-center justify-center gap-3 sm:gap-4">
+          <span class="h-[2px] w-7 sm:w-14 bg-slate-300"></span>
+          <h2 class="text-lg sm:text-3xl font-extrabold text-navy-900 uppercase tracking-wide">
+            Pilihan Armada Kami
+          </h2>
+          <span class="h-[2px] w-7 sm:w-14 bg-slate-300"></span>
+        </div>
+        <p class="text-xs sm:text-sm text-slate-500 mt-1">
+          Tarif transparan per 24 jam. Klik unit pilihan untuk hitung biaya otomatis.
+        </p>
+      </div>
+
+      <!-- Category Tabs -->
+      <div
+        class="flex items-center justify-start sm:justify-center gap-5 sm:gap-8 overflow-x-auto no-scrollbar border-b border-slate-200 mb-6 sm:mb-8 px-1"
+        role="tablist" aria-label="Filter Kategori Mobil">
+        <button type="button" data-category="Semua" onclick="filterFleet('Semua')"
+          class="category-tab shrink-0 pb-2.5 text-xs sm:text-sm font-extrabold uppercase tracking-wider border-b-2 border-amber-500 text-navy-900 transition-all cursor-pointer">
+          Semua Unit
+        </button>
+        <button type="button" data-category="City Car" onclick="filterFleet('City Car')"
+          class="category-tab shrink-0 pb-2.5 text-xs sm:text-sm font-bold uppercase tracking-wider border-b-2 border-transparent text-slate-500 hover:text-navy-900 transition-all cursor-pointer">
+          City Car
+        </button>
+        <button type="button" data-category="MPV Keluarga" onclick="filterFleet('MPV Keluarga')"
+          class="category-tab shrink-0 pb-2.5 text-xs sm:text-sm font-bold uppercase tracking-wider border-b-2 border-transparent text-slate-500 hover:text-navy-900 transition-all cursor-pointer">
+          MPV Keluarga
+        </button>
+        <button type="button" data-category="VIP & Rombongan" onclick="filterFleet('VIP & Rombongan')"
+          class="category-tab shrink-0 pb-2.5 text-xs sm:text-sm font-bold uppercase tracking-wider border-b-2 border-transparent text-slate-500 hover:text-navy-900 transition-all cursor-pointer">
+          VIP & Rombongan
+        </button>
+      </div>
+
+      <!-- Fleet Track (Horizontal Swipe on Mobile, 3-Col Grid on Desktop) -->
+      <div id="fleetGrid"
+        class="flex md:grid md:grid-cols-2 lg:grid-cols-3 overflow-x-auto md:overflow-visible snap-x snap-mandatory no-scrollbar scroll-smooth gap-4 sm:gap-6 pb-1">
+        <!-- Cards injected dynamically by JS -->
+      </div>
+
+      <!-- Mobile Slider Controls (Prev / Next Arrows & Dots) -->
+      <div id="fleetControls" class="flex md:hidden items-center justify-between mt-4 pt-1">
+        <!-- Injected dynamically by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 4. 4-COLUMN VALUE PROPOSITION (BENTO GRID 2x2 PADAT DI HP) ==================== -->
+  <section class="py-9 sm:py-13 bg-slate-100 border-y border-slate-200/90">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6 text-center">
+        <!-- Badge 1 -->
+        <div
+          class="bg-white md:bg-transparent p-3.5 sm:p-5 md:p-0 rounded-2xl border border-slate-200/80 md:border-none shadow-2xs md:shadow-none flex flex-col items-center">
+          <div
+            class="w-10 h-10 sm:w-14 sm:h-14 rounded-full bg-navy-900 text-amber-400 flex items-center justify-center text-sm sm:text-xl shadow-md mb-2.5 sm:mb-3.5">
+            <i class="fa-solid fa-spray-can-sparkles"></i>
+          </div>
+          <h3 class="text-[11px] sm:text-sm font-extrabold uppercase tracking-wide text-navy-900 leading-snug">
+            Armada Bersih & Terawat
+          </h3>
+          <p class="text-[11px] sm:text-xs text-slate-600 mt-1 leading-relaxed max-w-xs">
+            Rutin diservis berkala, dicuci bersih, dan disterilkan sebelum jalan.
+          </p>
+        </div>
+
+        <!-- Badge 2 -->
+        <div
+          class="bg-white md:bg-transparent p-3.5 sm:p-5 md:p-0 rounded-2xl border border-slate-200/80 md:border-none shadow-2xs md:shadow-none flex flex-col items-center">
+          <div
+            class="w-10 h-10 sm:w-14 sm:h-14 rounded-full bg-navy-900 text-amber-400 flex items-center justify-center text-sm sm:text-xl shadow-md mb-2.5 sm:mb-3.5">
+            <i class="fa-solid fa-key"></i>
+          </div>
+          <h3 class="text-[11px] sm:text-sm font-extrabold uppercase tracking-wide text-navy-900 leading-snug">
+            Lepas Kunci / Dengan Sopir
+          </h3>
+          <p class="text-[11px] sm:text-xs text-slate-600 mt-1 leading-relaxed max-w-xs">
+            Bebas pilih setir sendiri atau ditemani sopir lokal ramah & hafal rute.
+          </p>
+        </div>
+
+        <!-- Badge 3 -->
+        <div
+          class="bg-white md:bg-transparent p-3.5 sm:p-5 md:p-0 rounded-2xl border border-slate-200/80 md:border-none shadow-2xs md:shadow-none flex flex-col items-center">
+          <div
+            class="w-10 h-10 sm:w-14 sm:h-14 rounded-full bg-navy-900 text-amber-400 flex items-center justify-center text-sm sm:text-xl shadow-md mb-2.5 sm:mb-3.5">
+            <i class="fa-solid fa-plane-arrival"></i>
+          </div>
+          <h3 class="text-[11px] sm:text-sm font-extrabold uppercase tracking-wide text-navy-900 leading-snug">
+            Antar Jemput Stasiun & Bandara
+          </h3>
+          <p class="text-[11px] sm:text-xs text-slate-600 mt-1 leading-relaxed max-w-xs">
+            Unit langsung diantar tepat waktu ke Stasiun, Bandara, maupun Hotel.
+          </p>
+        </div>
+
+        <!-- Badge 4 -->
+        <div
+          class="bg-white md:bg-transparent p-3.5 sm:p-5 md:p-0 rounded-2xl border border-slate-200/80 md:border-none shadow-2xs md:shadow-none flex flex-col items-center">
+          <div
+            class="w-10 h-10 sm:w-14 sm:h-14 rounded-full bg-navy-900 text-amber-400 flex items-center justify-center text-sm sm:text-xl shadow-md mb-2.5 sm:mb-3.5">
+            <i class="fa-solid fa-headset"></i>
+          </div>
+          <h3 class="text-[11px] sm:text-sm font-extrabold uppercase tracking-wide text-navy-900 leading-snug">
+            Layanan Siaga 24 Jam
+          </h3>
+          <p class="text-[11px] sm:text-xs text-slate-600 mt-1 leading-relaxed max-w-xs">
+            Admin fast response dan bantuan jalan raya siap melayani kapan saja.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 5. PAKET LAYANAN (SWITCHER DI HP, DUAL BANNER DI LAPTOP) ==================== -->
+  <section id="paket-layanan" class="scroll-mt-20 sm:scroll-mt-28 py-10 sm:py-14 lg:py-16 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-9 sm:space-y-12">
+      <div>
+        <!-- Mobile Switcher Bar (Hidden on Desktop md+) -->
+        <div class="md:hidden mb-4">
+          <div class="bg-slate-100 p-1 rounded-xl grid grid-cols-2 gap-1 border border-slate-200">
+            <button id="serviceSwitchDriver" type="button" onclick="switchMobileServiceBanner('driver')"
+              class="py-2.5 px-3 rounded-lg text-xs font-extrabold uppercase tracking-wider bg-navy-900 text-amber-400 shadow-xs transition-all cursor-pointer">
+              <i class="fa-solid fa-user-tie mr-1.5"></i>Mobil + Sopir
+            </button>
+            <button id="serviceSwitchSelf" type="button" onclick="switchMobileServiceBanner('self')"
+              class="py-2.5 px-3 rounded-lg text-xs font-extrabold uppercase tracking-wider text-slate-600 hover:text-navy-900 transition-all cursor-pointer">
+              <i class="fa-solid fa-key mr-1.5"></i>Lepas Kunci
+            </button>
+          </div>
+        </div>
+
+        <!-- Dual Split Promo Cards (Toggled on Mobile, Side-by-Side on Desktop) -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
+          <!-- Left Dark Navy Banner: Mobil + Sopir -->
+          <div id="bannerCardDriver"
+            class="flex relative rounded-2xl overflow-hidden bg-navy-900 text-white min-h-[235px] sm:min-h-[260px] items-center p-5 sm:p-8 shadow-soft group animate-fade-up">
+            <img src="https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?auto=format&fit=crop&w=900&q=80"
+              alt="Paket Sewa Mobil Plus Sopir" onerror="this.style.display='none'"
+              class="absolute inset-0 w-full h-full object-cover opacity-30 group-hover:scale-105 transition-transform duration-500" />
+            <div class="absolute inset-0 bg-gradient-to-r from-navy-950 via-navy-900/90 to-navy-900/50"></div>
+
+            <div class="relative z-10 max-w-sm space-y-2.5 sm:space-y-3">
+              <span
+                class="inline-block text-[10px] sm:text-[11px] font-extrabold uppercase tracking-[0.18em] text-amber-400">
+                Praktis & Bebas Lelah
+              </span>
+              <h3 class="text-lg sm:text-2xl font-extrabold uppercase leading-tight">
+                Paket Mobil + Sopir Profesional
+              </h3>
+              <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                Tanpa syarat dokumen KTP/SIM dan tanpa deposit. Cukup duduk santai, sopir kami siap mengantar ke seluruh
+                destinasi Anda.
+              </p>
+              <div class="pt-1">
+                <button type="button" onclick="openModalWithService('Mobil + Sopir')"
+                  class="inline-flex items-center gap-2 bg-amber-500 hover:bg-amber-600 text-navy-950 font-extrabold text-xs uppercase tracking-wider px-4 sm:px-5 py-2.5 sm:py-3 rounded-lg transition-all cursor-pointer">
+                  <span>Pesan Pakai Sopir</span>
+                  <i class="fa-solid fa-chevron-right text-[10px]"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Crisp Light Banner: Sewa Lepas Kunci -->
+          <div id="bannerCardSelf"
+            class="hidden md:flex relative rounded-2xl overflow-hidden bg-slate-100 border border-slate-200 text-navy-900 min-h-[235px] sm:min-h-[260px] items-center p-5 sm:p-8 shadow-card group animate-fade-up">
+            <img src="https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?auto=format&fit=crop&w=900&q=80"
+              alt="Sewa Mobil Lepas Kunci" onerror="this.style.display='none'"
+              class="absolute right-0 top-0 h-full w-1/2 object-cover opacity-20 sm:opacity-35 group-hover:scale-105 transition-transform duration-500" />
+            <div class="absolute inset-0 bg-gradient-to-r from-slate-100 via-slate-100/95 to-transparent"></div>
+
+            <div class="relative z-10 max-w-sm space-y-2.5 sm:space-y-3">
+              <span
+                class="inline-block text-[10px] sm:text-[11px] font-extrabold uppercase tracking-[0.18em] text-navy-700">
+                Privasi Lebih Terjaga
+              </span>
+              <h3 class="text-lg sm:text-2xl font-extrabold uppercase leading-tight text-navy-900">
+                Sewa Lepas Kunci 24 Jam
+              </h3>
+              <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                Kebebasan penuh mengatur jadwal perjalanan bersama keluarga. Verifikasi dokumen mudah & cepat hanya 15
+                menit via WhatsApp.
+              </p>
+              <div class="pt-1">
+                <button type="button" onclick="openModalWithService('Lepas Kunci')"
+                  class="inline-flex items-center gap-2 bg-white hover:bg-navy-900 text-navy-900 hover:text-white border-2 border-navy-900 font-extrabold text-xs uppercase tracking-wider px-4 sm:px-5 py-2 sm:py-2.5 rounded-lg transition-all cursor-pointer">
+                  <span>Booking Lepas Kunci</span>
+                  <i class="fa-solid fa-chevron-right text-[10px]"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Brand Trust Strip -->
+      <div class="pt-1 text-center">
+        <p class="text-[10px] sm:text-[11px] font-extrabold uppercase tracking-[0.2em] text-slate-400 mb-4">
+          Tersedia Berbagai Merek Armada Populer & Terpercaya
+        </p>
+        <div class="grid grid-cols-3 sm:grid-cols-6 gap-2.5 sm:gap-4 items-center">
+          <div
+            class="py-2.5 px-2 rounded-xl border border-slate-200/80 bg-slate-50/70 text-slate-600 font-extrabold text-xs sm:text-sm tracking-widest uppercase">
+            TOYOTA
+          </div>
+          <div
+            class="py-2.5 px-2 rounded-xl border border-slate-200/80 bg-slate-50/70 text-slate-600 font-extrabold text-xs sm:text-sm tracking-widest uppercase">
+            HONDA
+          </div>
+          <div
+            class="py-2.5 px-2 rounded-xl border border-slate-200/80 bg-slate-50/70 text-slate-600 font-extrabold text-xs sm:text-sm tracking-widest uppercase">
+            MITSUBISHI
+          </div>
+          <div
+            class="py-2.5 px-2 rounded-xl border border-slate-200/80 bg-slate-50/70 text-slate-600 font-extrabold text-xs sm:text-sm tracking-widest uppercase">
+            DAIHATSU
+          </div>
+          <div
+            class="py-2.5 px-2 rounded-xl border border-slate-200/80 bg-slate-50/70 text-slate-600 font-extrabold text-xs sm:text-sm tracking-widest uppercase">
+            SUZUKI
+          </div>
+          <div
+            class="py-2.5 px-2 rounded-xl border border-slate-200/80 bg-slate-50/70 text-slate-600 font-extrabold text-xs sm:text-sm tracking-widest uppercase">
+            HYUNDAI
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 6. GALERI UNIT & LAYANAN (FOTO UTAMA + THUMBNAIL SWIPE 1 BARIS DI HP) ==================== -->
+  <section id="galeri"
+    class="scroll-mt-20 sm:scroll-mt-28 py-10 sm:py-14 lg:py-16 bg-slate-50 border-t border-slate-200/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Centered Flanked Header -->
+      <div class="text-center max-w-2xl mx-auto mb-6 sm:mb-9">
+        <div class="flex items-center justify-center gap-3 sm:gap-4 mb-1.5">
+          <span class="h-[2px] w-7 sm:w-12 bg-amber-500"></span>
+          <span class="text-xs font-extrabold uppercase tracking-widest text-amber-600">Dokumentasi & Armada</span>
+          <span class="h-[2px] w-7 sm:w-12 bg-amber-500"></span>
+        </div>
+        <h2 class="text-xl sm:text-3xl font-extrabold text-navy-900 uppercase tracking-tight">
+          Galeri Unit & Layanan
+        </h2>
+        <p class="text-xs sm:text-sm text-slate-600 mt-1">
+          Kondisi armada bersih, interior terawat, serta dokumentasi pengantaran pelanggan kami.
+        </p>
+      </div>
+
+      <!-- Mobile Interactive Showcase: 1 Featured Photo + Swipeable Thumbnails Strip -->
+      <div class="md:hidden space-y-2.5">
+        <!-- Main Featured Photo -->
+        <figure onclick="openGalleryLightbox(activeGalleryIndex)"
+          class="relative rounded-2xl overflow-hidden bg-navy-900 border border-slate-200 shadow-card aspect-[16/10] cursor-pointer">
+          <img id="mobileGalleryFeaturedImg" src="" alt="Preview Galeri Utama"
+            class="w-full h-full object-cover transition-opacity duration-300" />
+          <div class="absolute inset-0 bg-gradient-to-t from-navy-950/90 via-navy-950/25 to-transparent"></div>
+
+          <span
+            class="absolute top-3 right-3 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-navy-900/80 backdrop-blur-xs text-white text-[10px] font-bold border border-white/15">
+            <i class="fa-solid fa-expand text-amber-400"></i> Perbesar
+          </span>
+
+          <figcaption class="absolute bottom-3 left-3.5 right-3.5 text-white">
+            <span id="mobileGalleryFeaturedTag"
+              class="inline-block text-[10px] font-extrabold uppercase tracking-wider text-amber-400 mb-0.5"></span>
+            <h3 id="mobileGalleryFeaturedTitle" class="text-sm font-extrabold leading-snug"></h3>
+            <p id="mobileGalleryFeaturedDesc" class="text-[11px] text-slate-300 line-clamp-1 mt-0.5"></p>
+          </figcaption>
+        </figure>
+
+        <!-- Thumbnails Strip (1 Row, Horizontal Swipe if > 6 Photos) -->
+        <div id="mobileGalleryThumbs" class="flex items-center gap-2 overflow-x-auto no-scrollbar py-1.5 px-1 snap-x">
+          <!-- Thumbnails populated by JS -->
+        </div>
+      </div>
+
+      <!-- Desktop Grid (3 Columns) -->
+      <div id="galleryGridDesktop" class="hidden md:grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Desktop gallery cards injected by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 7. SYARAT & KETENTUAN SEWA (TAB INTERAKTIF) ==================== -->
+  <section id="syarat"
+    class="scroll-mt-20 sm:scroll-mt-28 py-10 sm:py-14 lg:py-16 bg-white border-t border-slate-200/80">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-6 sm:mb-9">
+        <div class="flex items-center justify-center gap-3 mb-1.5">
+          <span class="h-[2px] w-7 bg-amber-500"></span>
+          <span class="text-xs font-extrabold uppercase tracking-widest text-amber-600">Informasi Sewa</span>
+          <span class="h-[2px] w-7 bg-amber-500"></span>
+        </div>
+        <h2 class="text-xl sm:text-3xl font-extrabold text-navy-900 uppercase tracking-tight">
+          Syarat & Ketentuan Sewa
+        </h2>
+        <p class="text-xs sm:text-sm text-slate-600 mt-1">
+          Pilih jenis layanan di bawah ini untuk melihat kelengkapan dokumen dan aturan pemakaian.
+        </p>
+      </div>
+
+      <!-- Tab Switcher -->
+      <div class="max-w-md mx-auto bg-slate-200/80 p-1.5 rounded-xl grid grid-cols-2 gap-1.5 mb-6">
+        <button id="tabBtnLepasKunci" type="button" onclick="switchTermsTab('lepasKunci')"
+          class="min-h-[42px] py-2 px-3 rounded-lg text-xs sm:text-sm font-extrabold transition-all bg-navy-900 text-white shadow-sm cursor-pointer">
+          <i class="fa-solid fa-key mr-1.5 text-amber-400"></i>Lepas Kunci
+        </button>
+        <button id="tabBtnDenganSopir" type="button" onclick="switchTermsTab('denganSopir')"
+          class="min-h-[42px] py-2 px-3 rounded-lg text-xs sm:text-sm font-extrabold transition-all text-slate-600 hover:text-navy-900 cursor-pointer">
+          <i class="fa-solid fa-user-tie mr-1.5 text-amber-500"></i>Dengan Sopir
+        </button>
+      </div>
+
+      <!-- Tab Content 1: Syarat Lepas Kunci -->
+      <div id="termsContentLepasKunci"
+        class="bg-slate-50 border border-slate-200 rounded-2xl p-4 sm:p-8 shadow-card animate-fade-up">
+        <div
+          class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 pb-4 mb-5 border-b border-slate-200">
+          <div>
+            <h3 class="text-base sm:text-xl font-extrabold text-navy-900">Ketentuan Sewa Lepas Kunci</h3>
+            <p class="text-xs sm:text-sm text-slate-600 mt-0.5">Kirim foto dokumen asli via WhatsApp untuk verifikasi
+              awal.</p>
+          </div>
+          <!-- Ganti fa-shield-check menjadi fa-shield-halved -->
+          <span
+            class="self-start inline-flex items-center gap-1.5 text-xs font-bold bg-navy-900 text-amber-400 px-3 py-1.5 rounded-lg">
+            <i class="fa-solid fa-shield-halved"></i> Verifikasi 15 Menit
+          </span>
+        </div>
+
+        <div class="grid sm:grid-cols-2 gap-3.5 sm:gap-5">
+          <div class="bg-white p-3.5 sm:p-4 rounded-xl border border-slate-200/70 flex items-start gap-3">
+            <div
+              class="w-9 h-9 sm:w-10 sm:h-10 rounded-lg bg-navy-900 text-amber-400 flex items-center justify-center shrink-0 mt-0.5">
+              <i class="fa-solid fa-id-card text-sm sm:text-base"></i>
+            </div>
+            <div>
+              <h4 class="text-xs sm:text-sm font-bold text-navy-900">e-KTP Asli & Masih Berlaku</h4>
+              <p class="text-[11px] sm:text-xs text-slate-600 mt-1 leading-relaxed">
+                Identitas penyewa sesuai data pemesanan. Wisatawan luar kota wajib melampirkan bukti tiket perjalanan
+                atau booking hotel.
+              </p>
+            </div>
+          </div>
+
+          <div class="bg-white p-3.5 sm:p-4 rounded-xl border border-slate-200/70 flex items-start gap-3">
+            <div
+              class="w-9 h-9 sm:w-10 sm:h-10 rounded-lg bg-navy-900 text-amber-400 flex items-center justify-center shrink-0 mt-0.5">
+              <i class="fa-solid fa-address-card text-sm sm:text-base"></i>
+            </div>
+            <div>
+              <h4 class="text-xs sm:text-sm font-bold text-navy-900">SIM A Aktif</h4>
+              <p class="text-[11px] sm:text-xs text-slate-600 mt-1 leading-relaxed">
+                Pengemudi wajib memiliki SIM A aktif dan sesuai dengan jenis transmisi unit yang disewa (Matic /
+                Manual).
+              </p>
+            </div>
+          </div>
+
+          <div class="bg-white p-3.5 sm:p-4 rounded-xl border border-slate-200/70 flex items-start gap-3">
+            <div
+              class="w-9 h-9 sm:w-10 sm:h-10 rounded-lg bg-navy-900 text-amber-400 flex items-center justify-center shrink-0 mt-0.5">
+              <i class="fa-solid fa-file-circle-check text-sm sm:text-base"></i>
+            </div>
+            <div>
+              <h4 class="text-xs sm:text-sm font-bold text-navy-900">Verifikasi Identitas Pendukung</h4>
+              <p class="text-[11px] sm:text-xs text-slate-600 mt-1 leading-relaxed">
+                Melampirkan minimal 1 dokumen pendukung (ID Card Karyawan / KTM / NPWP / KK) serta akun media sosial
+                aktif.
+              </p>
+            </div>
+          </div>
+
+          <div class="bg-white p-3.5 sm:p-4 rounded-xl border border-slate-200/70 flex items-start gap-3">
+            <div
+              class="w-9 h-9 sm:w-10 sm:h-10 rounded-lg bg-amber-500 text-navy-950 flex items-center justify-center shrink-0 mt-0.5">
+              <i class="fa-solid fa-vault text-sm sm:text-base"></i>
+            </div>
+            <div>
+              <h4 class="text-xs sm:text-sm font-bold text-navy-900">Ketentuan Deposit Jaminan</h4>
+              <p class="text-[11px] sm:text-xs text-slate-600 mt-1 leading-relaxed">
+                Deposit jaminan Rp500.000 (atau titip motor + STNK asli) yang dikembalikan 100% saat unit kembali dalam
+                kondisi baik.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab Content 2: Syarat Dengan Sopir -->
+      <div id="termsContentDenganSopir"
+        class="hidden bg-slate-50 border border-slate-200 rounded-2xl p-4 sm:p-8 shadow-card animate-fade-up">
+        <div
+          class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 pb-4 mb-5 border-b border-slate-200">
+          <div>
+            <h3 class="text-base sm:text-xl font-extrabold text-navy-900">Ketentuan Sewa Mobil + Sopir</h3>
+            <p class="text-xs sm:text-sm text-slate-600 mt-0.5">Praktis tanpa ribet dokumen identitas maupun uang
+              deposit.</p>
+          </div>
+          <span
+            class="self-start inline-flex items-center gap-1.5 text-xs font-bold bg-emerald-600 text-white px-3 py-1.5 rounded-lg">
+            <i class="fa-solid fa-check-circle"></i> Tanpa Dokumen & Deposit
+          </span>
+        </div>
+
+        <div class="grid sm:grid-cols-2 gap-3.5 sm:gap-5">
+          <div class="bg-white p-4 rounded-xl border border-slate-200/70">
+            <div class="flex items-center gap-2.5 mb-2.5">
+              <span class="w-8 h-8 rounded-lg bg-emerald-500/15 text-emerald-600 flex items-center justify-center">
+                <i class="fa-solid fa-circle-check"></i>
+              </span>
+              <h4 class="text-sm font-extrabold text-navy-900">Sudah Termasuk (Include)</h4>
+            </div>
+            <ul class="space-y-2 text-xs text-slate-600">
+              <li class="flex items-start gap-2">
+                <i class="fa-solid fa-check text-emerald-500 mt-0.5"></i>
+                <span>Unit mobil bersih, wangi, dan siap jalan sesuai pilihan.</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <i class="fa-solid fa-check text-emerald-500 mt-0.5"></i>
+                <span>Jasa sopir profesional, ramah, dan berpengalaman rute wisata/dinas.</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <i class="fa-solid fa-check text-emerald-500 mt-0.5"></i>
+                <span>Gratis antar-jemput di area Stasiun, Bandara, atau Hotel dalam kota.</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="bg-white p-4 rounded-xl border border-slate-200/70">
+            <div class="flex items-center gap-2.5 mb-2.5">
+              <span class="w-8 h-8 rounded-lg bg-amber-500/15 text-amber-600 flex items-center justify-center">
+                <i class="fa-solid fa-receipt"></i>
+              </span>
+              <h4 class="text-sm font-extrabold text-navy-900">Belum Termasuk (Exclude)</h4>
+            </div>
+            <ul class="space-y-2 text-xs text-slate-600">
+              <li class="flex items-start gap-2">
+                <i class="fa-solid fa-circle-dot text-amber-500 mt-0.5 text-[10px]"></i>
+                <span>Biaya BBM selama pemakaian (dikembalikan sesuai posisi awal).</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <i class="fa-solid fa-circle-dot text-amber-500 mt-0.5 text-[10px]"></i>
+                <span>Tarif jalan tol, tiket parkir, dan tiket masuk kawasan wisata.</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <i class="fa-solid fa-circle-dot text-amber-500 mt-0.5 text-[10px]"></i>
+                <span>Uang makan sopir & penginapan sopir apabila perjalanan menginap di luar kota.</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 8. ALUR CARA BOOKING (TIMELINE VERTIKAL RAMPING DI HP) ==================== -->
+  <section id="cara-booking"
+    class="scroll-mt-20 sm:scroll-mt-28 py-10 sm:py-14 lg:py-16 bg-slate-50 border-t border-slate-200/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-7 sm:mb-11">
+        <div class="flex items-center justify-center gap-3 mb-1.5">
+          <span class="h-[2px] w-7 bg-amber-500"></span>
+          <span class="text-xs font-extrabold uppercase tracking-widest text-amber-600">Proses Cepat</span>
+          <span class="h-[2px] w-7 bg-amber-500"></span>
+        </div>
+        <h2 class="text-xl sm:text-3xl font-extrabold text-navy-900 uppercase tracking-tight">
+          4 Langkah Mudah Booking
+        </h2>
+        <p class="text-xs sm:text-sm text-slate-600 mt-1">
+          Tidak perlu antre di garasi. Pesan langsung dari HP Anda dalam hitungan menit.
+        </p>
+      </div>
+
+      <!-- Mobile Compact Vertical Timeline (Hidden on md+) -->
+      <div class="md:hidden max-w-lg mx-auto bg-white rounded-2xl border border-slate-200/90 p-4 sm:p-5 shadow-card">
+        <ol class="relative border-l-2 border-amber-500/40 ml-4 space-y-5">
+          <!-- Step 1 -->
+          <li class="pl-6 relative">
+            <span
+              class="absolute -left-[17px] top-0 w-8 h-8 rounded-full bg-navy-900 text-amber-400 text-xs font-extrabold flex items-center justify-center ring-4 ring-white shadow-xs">
+              01
+            </span>
+            <div class="flex items-center gap-2">
+              <h3 class="text-sm font-extrabold text-navy-900">Pilih Armada</h3>
+              <i class="fa-solid fa-car-rear text-xs text-amber-500"></i>
+            </div>
+            <p class="text-xs text-slate-600 mt-0.5 leading-relaxed">
+              Telusuri katalog mobil dan klik <strong>Booking Unit</strong> pada kendaraan yang sesuai kapasitas Anda.
+            </p>
+          </li>
+
+          <!-- Step 2 -->
+          <li class="pl-6 relative">
+            <span
+              class="absolute -left-[17px] top-0 w-8 h-8 rounded-full bg-navy-900 text-amber-400 text-xs font-extrabold flex items-center justify-center ring-4 ring-white shadow-xs">
+              02
+            </span>
+            <div class="flex items-center gap-2">
+              <h3 class="text-sm font-extrabold text-navy-900">Atur Paket & Jadwal</h3>
+              <i class="fa-solid fa-calculator text-xs text-amber-500"></i>
+            </div>
+            <p class="text-xs text-slate-600 mt-0.5 leading-relaxed">
+              Pilih lepas kunci atau pakai sopir, tanggal mulai, durasi hari, dan titik jemput dengan kalkulasi tarif
+              otomatis.
+            </p>
+          </li>
+
+          <!-- Step 3 -->
+          <li class="pl-6 relative">
+            <span
+              class="absolute -left-[17px] top-0 w-8 h-8 rounded-full bg-navy-900 text-amber-400 text-xs font-extrabold flex items-center justify-center ring-4 ring-white shadow-xs">
+              03
+            </span>
+            <div class="flex items-center gap-2">
+              <h3 class="text-sm font-extrabold text-navy-900">Kirim ke WhatsApp</h3>
+              <i class="fa-brands fa-whatsapp text-xs text-emerald-600"></i>
+            </div>
+            <p class="text-xs text-slate-600 mt-0.5 leading-relaxed">
+              Kirim format rincian pesanan otomatis ke admin 24 jam kami untuk konfirmasi ketersediaan jadwal unit.
+            </p>
+          </li>
+
+          <!-- Step 4 -->
+          <li class="pl-6 relative">
+            <span
+              class="absolute -left-[17px] top-0 w-8 h-8 rounded-full bg-amber-500 text-navy-950 text-xs font-extrabold flex items-center justify-center ring-4 ring-white shadow-xs">
+              04
+            </span>
+            <div class="flex items-center gap-2">
+              <h3 class="text-sm font-extrabold text-navy-900">Unit Siap Jalan</h3>
+              <i class="fa-solid fa-route text-xs text-navy-700"></i>
+            </div>
+            <p class="text-xs text-slate-600 mt-0.5 leading-relaxed">
+              Armada bersih dan wangi langsung diantar ke lokasi Anda tepat waktu. Selamat menikmati perjalanan!
+            </p>
+          </li>
+        </ol>
+      </div>
+
+      <!-- Desktop 4-Column Cards (Hidden on mobile < md) -->
+      <div class="hidden md:grid md:grid-cols-2 lg:grid-cols-4 gap-5">
+        <!-- Step 1 -->
+        <div class="relative bg-white rounded-2xl p-6 border border-slate-200/80 shadow-card">
+          <div class="flex items-center justify-between mb-4">
+            <div class="w-11 h-11 rounded-xl bg-navy-900 text-amber-400 flex items-center justify-center text-lg">
+              <i class="fa-solid fa-car-rear"></i>
+            </div>
+            <span class="text-3xl font-extrabold text-slate-200 select-none">01</span>
+          </div>
+          <h3 class="text-base font-extrabold text-navy-900 mb-1.5">Pilih Armada</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Telusuri katalog mobil dan klik <strong>Booking Unit</strong> pada kendaraan yang sesuai kapasitas Anda.
+          </p>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="relative bg-white rounded-2xl p-6 border border-slate-200/80 shadow-card">
+          <div class="flex items-center justify-between mb-4">
+            <div class="w-11 h-11 rounded-xl bg-navy-900 text-amber-400 flex items-center justify-center text-lg">
+              <i class="fa-solid fa-calculator"></i>
+            </div>
+            <span class="text-3xl font-extrabold text-slate-200 select-none">02</span>
+          </div>
+          <h3 class="text-base font-extrabold text-navy-900 mb-1.5">Atur Paket & Jadwal</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Pilih lepas kunci atau pakai sopir, tanggal mulai, durasi hari, dan lokasi jemput dengan rincian tarif
+            otomatis.
+          </p>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="relative bg-white rounded-2xl p-6 border border-slate-200/80 shadow-card">
+          <div class="flex items-center justify-between mb-4">
+            <div class="w-11 h-11 rounded-xl bg-navy-900 text-amber-400 flex items-center justify-center text-lg">
+              <i class="fa-brands fa-whatsapp"></i>
+            </div>
+            <span class="text-3xl font-extrabold text-slate-200 select-none">03</span>
+          </div>
+          <h3 class="text-base font-extrabold text-navy-900 mb-1.5">Kirim ke WhatsApp</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Kirim format pesanan otomatis ke admin 24 jam kami guna konfirmasi ketersediaan jadwal unit.
+          </p>
+        </div>
+
+        <!-- Step 4 -->
+        <div class="relative bg-white rounded-2xl p-6 border border-slate-200/80 shadow-card">
+          <div class="flex items-center justify-between mb-4">
+            <div class="w-11 h-11 rounded-xl bg-amber-500 text-navy-950 flex items-center justify-center text-lg">
+              <i class="fa-solid fa-route"></i>
+            </div>
+            <span class="text-3xl font-extrabold text-slate-200 select-none">04</span>
+          </div>
+          <h3 class="text-base font-extrabold text-navy-900 mb-1.5">Unit Siap Jalan</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Armada bersih dan wangi langsung diantar ke lokasi Anda tepat waktu. Selamat menikmati perjalanan!
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 9. FAQ ACCORDION ==================== -->
+  <section id="faq" class="scroll-mt-20 sm:scroll-mt-28 py-10 sm:py-14 lg:py-16 bg-white border-t border-slate-200/80">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-7 sm:mb-10">
+        <div class="flex items-center justify-center gap-3 mb-1.5">
+          <span class="h-[2px] w-7 bg-amber-500"></span>
+          <span class="text-xs font-extrabold uppercase tracking-widest text-amber-600">Tanya Jawab</span>
+          <span class="h-[2px] w-7 bg-amber-500"></span>
+        </div>
+        <h2 class="text-xl sm:text-3xl font-extrabold text-navy-900 uppercase tracking-tight">
+          Pertanyaan Umum (FAQ)
+        </h2>
+        <p class="text-xs sm:text-sm text-slate-600 mt-1">
+          Jawaban cepat seputar aturan sewa, durasi 24 jam, dan pengantaran unit.
+        </p>
+      </div>
+
+      <div id="faqContainer" class="space-y-2.5 sm:space-y-3">
+        <!-- FAQ Items rendered by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 10. DARK 4-COLUMN FOOTER & FLOATING WA ==================== -->
+  <footer class="bg-navy-950 text-slate-300 pt-11 pb-20 sm:pb-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-7 sm:gap-8 pb-9 border-b border-slate-800">
+        <!-- Column 1: Brand Info & Socials -->
+        <div class="lg:col-span-4 space-y-3">
+          <div class="flex items-center gap-2.5">
+            <div
+              class="w-10 h-10 rounded-lg bg-navy-800 border border-slate-700 flex items-center justify-center text-amber-400">
+              <i class="fa-solid fa-car-side text-lg"></i>
+            </div>
+            <div class="leading-none">
+              <span class="block text-lg font-extrabold text-white uppercase tracking-tight">
+                RENTAL<span class="text-amber-400">MOBIL</span>
+              </span>
+              <span class="block text-[10px] font-bold text-slate-400 uppercase tracking-[0.2em] mt-1">
+                Sewa Armada Terawat
+              </span>
+            </div>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+            Mitra transportasi terpercaya untuk penyewaan mobil lepas kunci dan paket mobil plus sopir berpengalaman.
+            Melayani wisata, perjalanan dinas, dan antar-jemput bandara/stasiun.
+          </p>
+          <div class="flex items-center gap-3 pt-1">
+            <a href="https://wa.me/6281234567890" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"
+              class="w-9 h-9 rounded-lg bg-navy-900 border border-slate-800 hover:border-amber-500 text-slate-300 hover:text-amber-400 flex items-center justify-center transition-colors">
+              <i class="fa-brands fa-whatsapp"></i>
+            </a>
+            <a href="#galeri" aria-label="Instagram"
+              class="w-9 h-9 rounded-lg bg-navy-900 border border-slate-800 hover:border-amber-500 text-slate-300 hover:text-amber-400 flex items-center justify-center transition-colors">
+              <i class="fa-brands fa-instagram"></i>
+            </a>
+            <a href="#galeri" aria-label="TikTok"
+              class="w-9 h-9 rounded-lg bg-navy-900 border border-slate-800 hover:border-amber-500 text-slate-300 hover:text-amber-400 flex items-center justify-center transition-colors">
+              <i class="fa-brands fa-tiktok"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- Column 2: Quick Links -->
+        <div class="lg:col-span-2 space-y-2.5">
+          <h3 class="text-xs font-extrabold uppercase tracking-wider text-white">Navigasi</h3>
+          <ul class="grid grid-cols-2 sm:grid-cols-1 gap-2 text-xs sm:text-sm text-slate-400">
+            <li><a href="#beranda" class="hover:text-amber-400 transition-colors">Beranda</a></li>
+            <li><a href="#armada" class="hover:text-amber-400 transition-colors">Pilihan Armada</a></li>
+            <li><a href="#paket-layanan" class="hover:text-amber-400 transition-colors">Paket Layanan</a></li>
+            <li><a href="#galeri" class="hover:text-amber-400 transition-colors">Galeri Unit</a></li>
+            <li><a href="#syarat" class="hover:text-amber-400 transition-colors">Syarat Sewa</a></li>
+            <li><a href="#faq" class="hover:text-amber-400 transition-colors">FAQ</a></li>
+          </ul>
+        </div>
+
+        <!-- Column 3: Customer Care -->
+        <div class="lg:col-span-3 space-y-2.5">
+          <h3 class="text-xs font-extrabold uppercase tracking-wider text-white">Layanan Pelanggan</h3>
+          <ul class="space-y-2 text-xs sm:text-sm text-slate-400">
+            <li class="flex items-center gap-2.5">
+              <i class="fa-solid fa-phone text-amber-400 w-4"></i>
+              <span>+62 812-3456-7890</span>
+            </li>
+            <li class="flex items-center gap-2.5">
+              <i class="fa-brands fa-whatsapp text-emerald-400 w-4"></i>
+              <span>Chat Admin 24 Jam</span>
+            </li>
+            <li class="flex items-center gap-2.5">
+              <i class="fa-solid fa-envelope text-amber-400 w-4"></i>
+              <span>reservasi@rentalmobil-demo.id</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <i class="fa-solid fa-location-dot text-amber-400 w-4 mt-1"></i>
+              <span>Jl. Raya Utama No. 88, Dekat Stasiun & Akses Bandara</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Column 4: Operating Hours -->
+        <div class="lg:col-span-3 space-y-2.5">
+          <h3 class="text-xs font-extrabold uppercase tracking-wider text-white">Jam Operasional</h3>
+          <div class="space-y-2.5 text-xs text-slate-400">
+            <div>
+              <p class="font-bold text-slate-200">Admin & Reservasi WhatsApp</p>
+              <div class="flex justify-between mt-0.5">
+                <span>Senin – Minggu</span>
+                <span class="text-amber-400 font-semibold">Buka 24 Jam</span>
+              </div>
+            </div>
+            <div class="pt-2 border-t border-slate-800/80">
+              <p class="font-bold text-slate-200">Antar Jemput Bandara & Stasiun</p>
+              <div class="flex justify-between mt-0.5">
+                <span>Setiap Hari</span>
+                <span class="text-emerald-400 font-semibold">Sesuai Jadwal Tiba</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Credit -->
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+        <p>&copy; 2026 Rental Mobil. Hak Cipta Dilindungi.</p>
+        <p class="font-semibold text-slate-400">Demo Website oleh Dikodeaja</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating WhatsApp Button -->
+  <a id="floatingWaBtn"
+    href="https://wa.me/6281234567890?text=Halo%20Admin%20Rental%20Mobil%2C%20saya%20ingin%20tanya%20ketersediaan%20unit%20sewa%20mobil."
+    target="_blank" rel="noopener noreferrer" aria-label="Chat WhatsApp Rental Mobil"
+    class="fixed bottom-4 right-4 sm:bottom-5 sm:right-5 z-30 flex items-center justify-center gap-2 bg-emerald-500 hover:bg-emerald-600 active:scale-95 text-white font-bold text-xs sm:text-sm w-12 h-12 sm:w-auto sm:h-auto sm:px-4 sm:py-3 rounded-full shadow-lg shadow-emerald-600/30 transition-all">
+    <i class="fa-brands fa-whatsapp text-2xl sm:text-xl"></i>
+    <span class="hidden sm:inline">Chat Admin 24 Jam</span>
+  </a>
+
+  <!-- ==================== GALLERY LIGHTBOX MODAL (VIEWPORT-SAFE ON HP & LAPTOP 100% ZOOM) ==================== -->
+  <div id="galleryModal" class="fixed inset-0 z-50 hidden bg-navy-950/90 backdrop-blur-sm overflow-y-auto" role="dialog"
+    aria-modal="true" aria-labelledby="galleryModalTitle">
+    <div class="min-h-full flex items-center justify-center p-3 sm:p-5">
+      <div
+        class="relative w-full max-w-2xl max-h-[92vh] flex flex-col bg-navy-900 rounded-2xl overflow-hidden border border-slate-700/90 shadow-2xl animate-fade-up">
+        <!-- Top Bar -->
+        <div
+          class="shrink-0 flex items-center justify-between px-4 py-2.5 sm:py-3 border-b border-slate-800 bg-navy-950/60 text-white">
+          <div class="flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-amber-400"></span>
+            <span id="galleryModalCounter"
+              class="text-[11px] sm:text-xs font-extrabold uppercase tracking-wider text-amber-400">
+              Dokumentasi 1 / 6
+            </span>
+          </div>
+          <button type="button" onclick="closeGalleryLightbox()" aria-label="Tutup Galeri"
+            class="w-8 h-8 rounded-lg bg-white/10 hover:bg-amber-500 text-white hover:text-navy-950 flex items-center justify-center transition-colors cursor-pointer">
+            <i class="fa-solid fa-xmark text-sm"></i>
+          </button>
+        </div>
+
+        <!-- Viewport-Proportioned Image Container (Never overflows 100% Zoom Laptop) -->
+        <div id="galleryLightboxStage"
+          class="relative w-full h-[38vh] sm:h-[48vh] max-h-[380px] min-h-[210px] bg-navy-950 flex items-center justify-center overflow-hidden select-none">
+          <img id="galleryModalImg" src="" alt="Preview Galeri Rental Mobil"
+            class="w-full h-full object-cover transition-opacity duration-200" />
+
+          <!-- Overlay Prev/Next Arrows -->
+          <button type="button" onclick="navigateGalleryLightbox(-1)" aria-label="Foto Sebelumnya"
+            class="absolute left-2.5 sm:left-3.5 top-1/2 -translate-y-1/2 w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-navy-900/85 hover:bg-amber-500 text-white hover:text-navy-950 border border-white/15 flex items-center justify-center shadow-lg transition-all cursor-pointer">
+            <i class="fa-solid fa-chevron-left text-xs sm:text-sm"></i>
+          </button>
+
+          <button type="button" onclick="navigateGalleryLightbox(1)" aria-label="Foto Berikutnya"
+            class="absolute right-2.5 sm:right-3.5 top-1/2 -translate-y-1/2 w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-navy-900/85 hover:bg-amber-500 text-white hover:text-navy-950 border border-white/15 flex items-center justify-center shadow-lg transition-all cursor-pointer">
+            <i class="fa-solid fa-chevron-right text-xs sm:text-sm"></i>
+          </button>
+        </div>
+
+        <!-- Compact Caption & Action Footer -->
+        <div
+          class="shrink-0 p-3.5 sm:p-4 bg-navy-900 border-t border-slate-800 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="min-w-0">
+            <span id="galleryModalTag"
+              class="inline-block text-[10px] font-extrabold uppercase tracking-wider text-amber-400"></span>
+            <h3 id="galleryModalTitle" class="text-sm sm:text-base font-extrabold leading-snug text-white"></h3>
+            <p id="galleryModalDesc" class="text-[11px] sm:text-xs text-slate-300 mt-0.5 line-clamp-2"></p>
+          </div>
+          <button type="button" onclick="closeGalleryLightbox(); openBookingModal(fleetData[1].id);"
+            class="shrink-0 inline-flex items-center justify-center gap-1.5 bg-amber-500 hover:bg-amber-600 active:scale-[0.98] text-navy-950 font-extrabold text-xs uppercase tracking-wider px-4 py-2.5 rounded-lg shadow-sm transition-all cursor-pointer">
+            <i class="fa-solid fa-calendar-check"></i>
+            <span>Booking Unit Ini</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL KALKULATOR TARIF & FORM BOOKING WHATSAPP ==================== -->
+  <div id="bookingModal" class="fixed inset-0 z-50 hidden bg-navy-950/75 backdrop-blur-xs overflow-y-auto" role="dialog"
+    aria-modal="true" aria-labelledby="modalTitle">
+    <div class="min-h-full flex items-end sm:items-center justify-center p-0 sm:p-4">
+      <div
+        class="relative w-full max-w-xl bg-white rounded-t-3xl sm:rounded-2xl shadow-2xl border border-slate-200 overflow-hidden animate-fade-up">
+        <!-- Mobile Drag Handle Indicator -->
+        <div class="sm:hidden bg-navy-900 pt-2.5 flex justify-center">
+          <span class="w-10 h-1 rounded-full bg-white/25"></span>
+        </div>
+
+        <!-- Modal Header -->
+        <div class="bg-navy-900 text-white px-5 py-3.5 sm:px-6 sm:py-3.5 flex items-center justify-between">
+          <div class="min-w-0 pr-2">
+            <span class="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-amber-400 block">
+              Kalkulator Tarif & Form Booking
+            </span>
+            <h3 id="modalTitle" class="text-base sm:text-lg font-extrabold tracking-tight truncate">
+              Booking Armada
+            </h3>
+          </div>
+          <button type="button" onclick="closeBookingModal()" aria-label="Tutup Modal"
+            class="w-9 h-9 rounded-lg bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors cursor-pointer shrink-0">
+            <i class="fa-solid fa-xmark text-base"></i>
+          </button>
+        </div>
+
+        <!-- Modal Body -->
+        <form id="bookingForm" onsubmit="submitBookingToWhatsApp(event)"
+          class="p-4 sm:p-5 space-y-3.5 max-h-[84vh] overflow-y-auto">
+          <!-- Selected Car Selector & Rate Display -->
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-3">
+            <label for="modalUnitSelect"
+              class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">
+              Unit Mobil Pilihan
+            </label>
+            <div class="relative">
+              <select id="modalUnitSelect" onchange="handleModalUnitChange()"
+                class="w-full appearance-none bg-white border border-slate-300 focus:border-navy-700 rounded-lg px-3.5 py-2 text-base sm:text-sm font-extrabold text-navy-900 outline-none">
+                <!-- Populated by JS -->
+              </select>
+              <i
+                class="fa-solid fa-chevron-down text-xs text-slate-400 absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+            </div>
+            <div class="mt-1.5 flex items-center justify-between text-xs">
+              <span id="modalUnitSpecs" class="text-slate-600 font-medium"></span>
+              <span id="modalUnitBasePrice" class="font-extrabold text-navy-700"></span>
+            </div>
+          </div>
+
+          <!-- Paket Layanan (Radio Cards) -->
+          <div>
+            <span class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
+              1. Paket Layanan <span class="text-rose-500">*</span>
+            </span>
+            <div class="grid grid-cols-2 gap-2.5">
+              <label class="cursor-pointer">
+                <input type="radio" name="servicePackage" value="Lepas Kunci" checked onchange="calculateTotal()"
+                  class="peer sr-only" />
+                <div
+                  class="p-2.5 sm:p-3 rounded-xl border-2 border-slate-200 bg-white peer-checked:border-navy-900 peer-checked:bg-navy-900/5 transition-all">
+                  <div class="flex items-center justify-between mb-0.5">
+                    <span class="text-xs sm:text-sm font-extrabold text-navy-900">Lepas Kunci</span>
+                    <i class="fa-solid fa-key text-amber-500 text-xs"></i>
+                  </div>
+                  <span class="block text-[11px] text-slate-500">Tarif dasar unit</span>
+                </div>
+              </label>
+
+              <label class="cursor-pointer">
+                <input type="radio" name="servicePackage" value="Mobil + Sopir" onchange="calculateTotal()"
+                  class="peer sr-only" />
+                <div
+                  class="p-2.5 sm:p-3 rounded-xl border-2 border-slate-200 bg-white peer-checked:border-navy-900 peer-checked:bg-navy-900/5 transition-all">
+                  <div class="flex items-center justify-between mb-0.5">
+                    <span class="text-xs sm:text-sm font-extrabold text-navy-900">Mobil + Sopir</span>
+                    <i class="fa-solid fa-user-tie text-amber-500 text-xs"></i>
+                  </div>
+                  <span class="block text-[11px] font-semibold text-amber-600">+Rp150.000/hari</span>
+                </div>
+              </label>
+            </div>
+          </div>
+
+          <!-- Pilihan Transmisi -->
+          <div>
+            <div class="flex items-center justify-between mb-1.5">
+              <span class="block text-xs font-bold uppercase tracking-wider text-slate-700">
+                2. Transmisi <span class="text-rose-500">*</span>
+              </span>
+              <span id="transmissionHint" class="text-[11px] font-medium text-slate-500"></span>
+            </div>
+            <div class="grid grid-cols-2 gap-2.5">
+              <label id="labelTransMatic" class="cursor-pointer">
+                <input id="radioTransMatic" type="radio" name="transmission" value="Matic" checked
+                  class="peer sr-only" />
+                <div
+                  class="py-2 px-3 rounded-xl border-2 border-slate-200 bg-white peer-checked:border-navy-900 peer-checked:bg-navy-900/5 peer-disabled:opacity-40 peer-disabled:bg-slate-100 text-center text-xs sm:text-sm font-bold text-navy-900 transition-all">
+                  <i class="fa-solid fa-gears mr-1.5 text-amber-500"></i>Automatic (Matic)
+                </div>
+              </label>
+
+              <label id="labelTransManual" class="cursor-pointer">
+                <input id="radioTransManual" type="radio" name="transmission" value="Manual" class="peer sr-only" />
+                <div
+                  class="py-2 px-3 rounded-xl border-2 border-slate-200 bg-white peer-checked:border-navy-900 peer-checked:bg-navy-900/5 peer-disabled:opacity-40 peer-disabled:bg-slate-100 text-center text-xs sm:text-sm font-bold text-navy-900 transition-all">
+                  <i class="fa-solid fa-sliders mr-1.5 text-amber-500"></i>Manual
+                </div>
+              </label>
+            </div>
+          </div>
+
+          <!-- Tanggal Mulai & Durasi Sewa -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label for="startDateInput" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1">
+                3. Tanggal Mulai <span class="text-rose-500">*</span>
+              </label>
+              <input type="date" id="startDateInput"
+                class="w-full bg-slate-50 border border-slate-300 focus:border-navy-700 focus:bg-white rounded-lg px-3.5 py-2 text-base sm:text-sm font-semibold text-navy-900 outline-none" />
+            </div>
+
+            <div>
+              <label for="durationInput" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1">
+                4. Durasi Sewa (Hari) <span class="text-rose-500">*</span>
+              </label>
+              <div class="flex items-center">
+                <button type="button" onclick="adjustDuration(-1)" aria-label="Kurangi Durasi"
+                  class="w-11 h-10 rounded-l-lg bg-slate-200 hover:bg-slate-300 text-navy-900 font-extrabold flex items-center justify-center transition-colors cursor-pointer">
+                  <i class="fa-solid fa-minus text-xs"></i>
+                </button>
+                <input type="number" id="durationInput" value="1" min="1" max="60" oninput="calculateTotal()"
+                  class="w-full h-10 border-y border-slate-300 bg-white text-center text-base sm:text-sm font-extrabold text-navy-900 outline-none" />
+                <button type="button" onclick="adjustDuration(1)" aria-label="Tambah Durasi"
+                  class="w-11 h-10 rounded-r-lg bg-slate-200 hover:bg-slate-300 text-navy-900 font-extrabold flex items-center justify-center transition-colors cursor-pointer">
+                  <i class="fa-solid fa-plus text-xs"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Titik Penjemputan & Detail Alamat -->
+          <div class="space-y-2">
+            <label for="pickupPointSelect" class="block text-xs font-bold uppercase tracking-wider text-slate-700">
+              5. Titik Penjemputan / Pengantaran <span class="text-rose-500">*</span>
+            </label>
+            <div class="grid grid-cols-1 sm:grid-cols-12 gap-2">
+              <div class="relative sm:col-span-5">
+                <select id="pickupPointSelect" onchange="updateAddressPlaceholder()"
+                  class="w-full appearance-none bg-slate-50 border border-slate-300 focus:border-navy-700 focus:bg-white rounded-lg px-3 py-2 text-base sm:text-sm font-semibold text-navy-900 outline-none">
+                  <option value="Stasiun">Stasiun KA</option>
+                  <option value="Bandara">Bandara</option>
+                  <option value="Hotel">Hotel</option>
+                  <option value="Alamat Rumah">Rumah / Kantor</option>
+                </select>
+                <i
+                  class="fa-solid fa-chevron-down text-xs text-slate-400 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+              </div>
+
+              <input type="text" id="pickupAddressInput" placeholder="Contoh: Stasiun Utama Pintu Selatan"
+                class="sm:col-span-7 w-full bg-slate-50 border border-slate-300 focus:border-navy-700 focus:bg-white rounded-lg px-3 py-2 text-base sm:text-sm text-navy-900 placeholder:text-slate-400 outline-none" />
+            </div>
+          </div>
+
+          <!-- Data Pemesan -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label for="renterNameInput" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1">
+                6. Nama Lengkap <span class="text-rose-500">*</span>
+              </label>
+              <input type="text" id="renterNameInput" placeholder="Nama sesuai e-KTP"
+                class="w-full bg-slate-50 border border-slate-300 focus:border-navy-700 focus:bg-white rounded-lg px-3.5 py-2 text-base sm:text-sm text-navy-900 placeholder:text-slate-400 outline-none" />
+            </div>
+
+            <div>
+              <label for="renterPhoneInput"
+                class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1">
+                7. Nomor WhatsApp <span class="text-rose-500">*</span>
+              </label>
+              <input type="tel" id="renterPhoneInput" placeholder="0812xxxxxxxx"
+                class="w-full bg-slate-50 border border-slate-300 focus:border-navy-700 focus:bg-white rounded-lg px-3.5 py-2 text-base sm:text-sm text-navy-900 placeholder:text-slate-400 outline-none" />
+            </div>
+          </div>
+
+          <!-- Real-Time Total Cost Box -->
+          <div class="bg-navy-900 text-white rounded-xl p-3.5 space-y-1.5 border border-navy-700">
+            <div class="flex items-center justify-between text-xs text-slate-300">
+              <span id="calcUnitLabel" class="truncate pr-2">Sewa Unit (1 hari)</span>
+              <span id="calcUnitSubtotal" class="font-semibold text-white shrink-0">Rp0</span>
+            </div>
+            <div class="flex items-center justify-between text-xs text-slate-300">
+              <span id="calcDriverLabel" class="truncate pr-2">Jasa Sopir (Lepas Kunci)</span>
+              <span id="calcDriverSubtotal" class="font-semibold text-white shrink-0">Rp0</span>
+            </div>
+            <div class="pt-2 border-t border-slate-700/80 flex items-center justify-between gap-2">
+              <div>
+                <span class="block text-xs font-bold uppercase tracking-wider text-amber-400">Total Estimasi
+                  Biaya</span>
+                <span class="text-[11px] text-slate-400">Pembayaran setelah konfirmasi admin</span>
+              </div>
+              <span id="calcGrandTotal" class="text-lg sm:text-xl font-extrabold text-amber-400 shrink-0">
+                Rp0
+              </span>
+            </div>
+          </div>
+
+          <!-- Submit Button -->
+          <button type="submit"
+            class="w-full min-h-[46px] bg-emerald-500 hover:bg-emerald-600 active:scale-[0.99] text-white font-extrabold text-sm sm:text-base py-3 px-5 rounded-xl shadow-lg shadow-emerald-600/25 flex items-center justify-center gap-2.5 transition-all cursor-pointer">
+            <i class="fa-brands fa-whatsapp text-xl"></i>
+            <span>Kirim Pesanan ke WhatsApp</span>
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== JAVASCRIPT APPLICATION LOGIC ==================== -->
+  <script>
+    // 1. Fleet Data (6 Popular Indonesian Rental Cars)
+    const DRIVER_DAILY_FEE = 150000;
+    const ADMIN_WA_NUMBER = '6281234567890';
+
+    const fleetData = [
+      {
+        id: 'brio-rs',
+        year: '2024',
+        name: 'Honda Brio RS',
+        category: 'City Car',
+        seats: 5,
+        transmissionText: 'Matic / Manual',
+        availableTransmissions: ['Matic', 'Manual'],
+        fuel: 'Bensin',
+        pricePerDay: 300000,
+        image: 'https://images.unsplash.com/photo-1541899481282-d53bffe3c35d?auto=format&fit=crop&w=800&q=80'
+      },
+      {
+        id: 'avanza-new',
+        year: '2024',
+        name: 'Toyota All New Avanza',
+        category: 'MPV Keluarga',
+        seats: 7,
+        transmissionText: 'Matic / Manual',
+        availableTransmissions: ['Matic', 'Manual'],
+        fuel: 'Bensin',
+        pricePerDay: 350000,
+        image: 'https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=800&q=80'
+      },
+      {
+        id: 'xpander-ultimate',
+        year: '2024',
+        name: 'Mitsubishi Xpander Ultimate',
+        category: 'MPV Keluarga',
+        seats: 7,
+        transmissionText: 'Matic',
+        availableTransmissions: ['Matic'],
+        fuel: 'Bensin',
+        pricePerDay: 400000,
+        image: 'https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&w=800&q=80'
+      },
+      {
+        id: 'innova-reborn',
+        year: '2023',
+        name: 'Toyota Kijang Innova Reborn',
+        category: 'MPV Keluarga',
+        seats: 7,
+        transmissionText: 'Matic / Manual',
+        availableTransmissions: ['Matic', 'Manual'],
+        fuel: 'Diesel',
+        pricePerDay: 550000,
+        image: 'https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=800&q=80'
+      },
+      {
+        id: 'fortuner-gr',
+        year: '2024',
+        name: 'Toyota Fortuner GR Sport',
+        category: 'VIP & Rombongan',
+        seats: 7,
+        transmissionText: 'Matic',
+        availableTransmissions: ['Matic'],
+        fuel: 'Diesel',
+        pricePerDay: 1100000,
+        image: 'https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?auto=format&fit=crop&w=800&q=80'
+      },
+      {
+        id: 'hiace-commuter',
+        year: '2023',
+        name: 'Toyota Hiace Commuter',
+        category: 'VIP & Rombongan',
+        seats: 14,
+        transmissionText: 'Manual',
+        availableTransmissions: ['Manual'],
+        fuel: 'Diesel',
+        pricePerDay: 1200000,
+        image: 'https://images.unsplash.com/photo-1565043666747-69f6646db940?auto=format&fit=crop&w=800&q=80'
+      }
+    ];
+
+    // Gallery Data (Showcase Photos)
+    const galleryData = [
+      {
+        tag: 'Serah Terima Unit',
+        title: 'Pengecekan Unit Lepas Kunci',
+        desc: 'Setiap unit dicek bodi, tekanan ban, dan kelengkapan surat sebelum diserahkan kepada penyewa.',
+        image: 'https://images.unsplash.com/photo-1560179707-f14e90ef3623?auto=format&fit=crop&w=900&q=80'
+      },
+      {
+        tag: 'Antar Jemput 24 Jam',
+        title: 'Penjemputan Stasiun & Bandara',
+        desc: 'Armada tiba lebih awal di pintu kedatangan stasiun maupun bandara agar perjalanan Anda langsung lancar.',
+        image: 'https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?auto=format&fit=crop&w=900&q=80'
+      },
+      {
+        tag: 'Kabin Steril & Wangi',
+        title: 'Interior Bersih & Nyaman',
+        desc: 'Pembersihan interior menyeluruh, AC dingin, dan kabin bebas asap rokok untuk kenyamanan keluarga.',
+        image: 'https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=900&q=80'
+      },
+      {
+        tag: 'Wisata Rombongan',
+        title: 'Armada Hiace Kapasitas 14 Kursi',
+        desc: 'Solusi perjalanan rombongan wisata, ziarah, maupun kunjungan kerja dengan bagasi luas.',
+        image: 'https://images.unsplash.com/photo-1565043666747-69f6646db940?auto=format&fit=crop&w=900&q=80'
+      },
+      {
+        tag: 'Perjalanan Dinas & VIP',
+        title: 'SUV Tangguh Fortuner GR Sport',
+        desc: 'Tampilan gagah dan performa bertenaga untuk kebutuhan tamu penting, acara pernikahan, maupun dinas.',
+        image: 'https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?auto=format&fit=crop&w=900&q=80'
+      },
+      {
+        tag: 'Perawatan Berkala',
+        title: 'Servis Rutin Bengkel Resmi',
+        desc: 'Seluruh unit menjalani perawatan mesin, rem, dan kaki-kaki secara terjadwal demi keamanan maksimal.',
+        image: 'https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=900&q=80'
+      }
+    ];
+
+    // FAQ Data
+    const faqData = [
+      {
+        question: 'Apakah harga sewa sudah termasuk BBM, tol, dan parkir?',
+        answer: 'Tarif yang tertera di katalog merupakan harga sewa unit per 24 jam (atau ditambah Rp150.000/hari jika memilih paket Mobil + Sopir). Biaya BBM, tarif tol, tiket parkir, dan tiket masuk wisata ditanggung oleh penyewa selama masa pemakaian.'
+      },
+      {
+        question: 'Bagaimana sistem perhitungan durasi sewa per hari?',
+        answer: 'Durasi sewa 1 hari dihitung penuh selama 24 jam sejak waktu serah terima unit. Misalnya unit diterima pukul 08.00 WIB hari Sabtu, maka batas pengembalian adalah pukul 08.00 WIB hari Minggu.'
+      },
+      {
+        question: 'Apakah melayani antar-jemput di Stasiun, Bandara, atau Hotel?',
+        answer: 'Ya, kami menyediakan layanan antar-jemput unit langsung ke Stasiun, Bandara, Hotel, maupun alamat rumah di area dalam kota agar perjalanan Anda lebih praktis sejak tiba.'
+      },
+      {
+        question: 'Bagaimana jika terjadi keterlambatan pengembalian unit (overtime)?',
+        answer: 'Toleransi keterlambatan diberikan hingga 1 jam. Jika melebihi batas toleransi, dikenakan biaya overtime sebesar 10% dari harga sewa harian per jamnya. Apabila keterlambatan lebih dari 5 jam, akan dihitung sebagai tambahan 1 hari sewa.'
+      },
+      {
+        question: 'Apakah perlu membayar DP (Down Payment) untuk mengunci jadwal?',
+        answer: 'Untuk mengunci jadwal dan memastikan unit tidak diambil penyewa lain (terutama saat akhir pekan atau musim liburan), diperlukan tanda jadi (DP) minimal Rp100.000 setelah admin mengonfirmasi ketersediaan unit via WhatsApp.'
+      }
+    ];
+
+    // State
+    let filterState = {
+      category: 'Semua',
+      transmission: 'Semua',
+      maxPrice: 'all'
+    };
+    let preferredService = 'Lepas Kunci';
+    let activeGalleryIndex = 0;
+
+    // Helper: Sync Fixed Header Spacer Height
+    function syncHeaderSpacer() {
+      const header = document.getElementById('siteHeader');
+      const spacer = document.getElementById('headerSpacer');
+      if (header && spacer) {
+        spacer.style.height = header.offsetHeight + 'px';
+      }
+    }
+
+    // Helper: Format Rupiah
+    function formatRupiah(amount) {
+      return 'Rp' + Number(amount).toLocaleString('id-ID');
+    }
+
+    // Helper: Clean Branded SVG Fallback Data URI on Image Error
+    function getFallbackCarSvg(titleText, subtitleText) {
+      const safeTitle = encodeURIComponent(titleText);
+      const safeSub = encodeURIComponent(subtitleText);
+      return `data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='500' viewBox='0 0 800 500'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%230F172A'/%3E%3Cstop offset='100%25' stop-color='%231E3A8A'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='800' height='500' fill='url(%23bg)'/%3E%3Ccircle cx='680' cy='90' r='140' fill='%23F59E0B' fill-opacity='0.12'/%3E%3Cg transform='translate(280,145)' fill='none' stroke='%23F59E0B' stroke-width='8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 110 L48 52 C54 40 66 32 80 32 L160 32 C174 32 186 40 192 52 L220 110'/%3E%3Crect x='8' y='108' width='224' height='52' rx='16' fill='%23F59E0B' fill-opacity='0.18'/%3E%3Ccircle cx='58' cy='162' r='22' fill='%230F172A'/%3E%3Ccircle cx='182' cy='162' r='22' fill='%230F172A'/%3E%3C/g%3E%3Ctext x='400' y='370' text-anchor='middle' fill='%23FFFFFF' font-family='sans-serif' font-size='28' font-weight='bold'%3E${safeTitle}%3C/text%3E%3Ctext x='400' y='406' text-anchor='middle' fill='%23FBBF24' font-family='sans-serif' font-size='16' font-weight='600'%3ERental Mobil %E2%80%A2 ${safeSub}%3C/text%3E%3C/svg%3E`;
+    }
+
+    // ==================== 1. FLEET CAROUSEL (HORIZONTAL SWIPE + PREV/NEXT ARROWS) ====================
+    function setupFleetCarousel() {
+      const track = document.getElementById('fleetGrid');
+      const controls = document.getElementById('fleetControls');
+      if (!track || !controls) return;
+
+      const slides = Array.from(track.children).filter(el => !el.hasAttribute('data-empty-state'));
+      const total = slides.length;
+
+      if (total <= 1) {
+        controls.innerHTML = '';
+        return;
+      }
+
+      controls.innerHTML = `
+        <div class="flex items-center gap-2">
+          <span id="fleetControls-counter" class="text-xs font-extrabold text-navy-900 bg-slate-200/80 px-2.5 py-1 rounded-md">
+            1 / ${total}
+          </span>
+          <div id="fleetControls-dots" class="flex items-center gap-1.5">
+            ${slides.map((_, idx) => `
+              <button
+                type="button"
+                aria-label="Unit ${idx + 1}"
+                onclick="scrollFleetTo(${idx})"
+                class="h-2 rounded-full transition-all cursor-pointer ${idx === 0 ? 'w-5 bg-navy-900' : 'w-2 bg-slate-300'}">
+              </button>
+            `).join('')}
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button
+            type="button"
+            onclick="stepFleetCarousel(-1)"
+            aria-label="Unit Sebelumnya"
+            class="w-9 h-9 rounded-full border border-slate-300 bg-white hover:bg-navy-900 text-navy-900 hover:text-white active:scale-95 flex items-center justify-center shadow-2xs transition-all cursor-pointer">
+            <i class="fa-solid fa-arrow-left text-xs"></i>
+          </button>
+          <button
+            type="button"
+            onclick="stepFleetCarousel(1)"
+            aria-label="Unit Berikutnya"
+            class="w-9 h-9 rounded-full bg-navy-900 hover:bg-amber-500 text-white hover:text-navy-950 active:scale-95 flex items-center justify-center shadow-xs transition-all cursor-pointer">
+            <i class="fa-solid fa-arrow-right text-xs"></i>
+          </button>
+        </div>
+      `;
+
+      track.dataset.activeIndex = '0';
+
+      if (!track.dataset.scrollBound) {
+        track.dataset.scrollBound = 'true';
+        track.addEventListener('scroll', () => {
+          const items = Array.from(track.children).filter(el => !el.hasAttribute('data-empty-state'));
+          if (!items.length) return;
+
+          const trackCenter = track.scrollLeft + track.clientWidth / 2;
+          let closestIdx = 0;
+          let minDist = Infinity;
+
+          items.forEach((item, idx) => {
+            const itemCenter = item.offsetLeft + item.offsetWidth / 2;
+            const dist = Math.abs(trackCenter - itemCenter);
+            if (dist < minDist) {
+              minDist = dist;
+              closestIdx = idx;
+            }
+          });
+
+          track.dataset.activeIndex = String(closestIdx);
+          const counter = document.getElementById('fleetControls-counter');
+          const dotsWrap = document.getElementById('fleetControls-dots');
+          if (counter) counter.textContent = `${closestIdx + 1} / ${items.length}`;
+          if (dotsWrap) {
+            Array.from(dotsWrap.children).forEach((dot, idx) => {
+              dot.className = idx === closestIdx
+                ? 'h-2 w-5 rounded-full bg-navy-900 transition-all cursor-pointer'
+                : 'h-2 w-2 rounded-full bg-slate-300 transition-all cursor-pointer';
+            });
+          }
+        }, {passive: true});
+      }
+    }
+
+    function scrollFleetTo(index) {
+      const track = document.getElementById('fleetGrid');
+      if (!track) return;
+      const items = Array.from(track.children).filter(el => !el.hasAttribute('data-empty-state'));
+      if (!items.length) return;
+
+      const targetIdx = Math.max(0, Math.min(items.length - 1, index));
+      const targetItem = items[targetIdx];
+      const leftPos = targetItem.offsetLeft - (track.clientWidth - targetItem.offsetWidth) / 2;
+
+      track.scrollTo({
+        left: Math.max(0, leftPos),
+        behavior: 'smooth'
+      });
+    }
+
+    function stepFleetCarousel(delta) {
+      const track = document.getElementById('fleetGrid');
+      if (!track) return;
+      const items = Array.from(track.children).filter(el => !el.hasAttribute('data-empty-state'));
+      if (!items.length) return;
+
+      const currentIdx = parseInt(track.dataset.activeIndex || '0', 10);
+      let nextIdx = currentIdx + delta;
+      if (nextIdx >= items.length) nextIdx = 0;
+      if (nextIdx < 0) nextIdx = items.length - 1;
+
+      scrollFleetTo(nextIdx);
+    }
+
+    function renderFleetCards() {
+      const grid = document.getElementById('fleetGrid');
+
+      const filtered = fleetData.filter((car) => {
+        const matchCat = filterState.category === 'Semua' || car.category === filterState.category;
+        const matchTrans = filterState.transmission === 'Semua' || car.availableTransmissions.includes(filterState.transmission);
+        const matchPrice = filterState.maxPrice === 'all' || car.pricePerDay <= parseInt(filterState.maxPrice, 10);
+        return matchCat && matchTrans && matchPrice;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div data-empty-state="true" class="w-full col-span-full text-center py-10 px-4 bg-slate-50 rounded-2xl border border-dashed border-slate-300">
+            <div class="w-12 h-12 rounded-full bg-navy-900/10 text-navy-900 flex items-center justify-center mx-auto mb-3">
+              <i class="fa-solid fa-car-burst text-lg"></i>
+            </div>
+            <h3 class="text-base font-extrabold text-navy-900">Tidak Ada Armada yang Cocok</h3>
+            <p class="text-xs sm:text-sm text-slate-500 mt-1 max-w-md mx-auto">
+              Kombinasi filter yang dipilih belum tersedia. Silakan atur ulang filter pencarian.
+            </p>
+            <button
+              type="button"
+              onclick="resetAllFilters()"
+              class="mt-4 inline-flex items-center gap-2 bg-navy-900 hover:bg-navy-700 text-white text-xs font-extrabold uppercase tracking-wider px-5 py-2.5 rounded-lg transition-colors cursor-pointer">
+              <i class="fa-solid fa-rotate-right"></i>
+              <span>Tampilkan Semua Unit</span>
+            </button>
+          </div>
+        `;
+        document.getElementById('fleetControls').innerHTML = '';
+        return;
+      }
+
+      grid.innerHTML = filtered.map((car) => {
+        const fallbackUri = getFallbackCarSvg(car.name, car.category);
+        return `
+          <article class="w-[86%] sm:w-[68%] md:w-auto snap-center shrink-0 bg-white rounded-xl border border-slate-200 shadow-card hover:shadow-soft transition-all overflow-hidden flex flex-col animate-fade-up group">
+            <div onclick="openBookingModal('${car.id}')" class="relative aspect-[16/10] bg-slate-100 overflow-hidden cursor-pointer">
+              <img
+                src="${car.image}"
+                alt="Sewa ${car.name} - Rental Mobil"
+                loading="lazy"
+                onerror="this.onerror=null; this.src='${fallbackUri}';"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+
+              <span class="absolute top-3 left-3 bg-navy-900/90 text-white text-[11px] font-extrabold px-2.5 py-1 rounded-md shadow-xs">
+                ${car.year}
+              </span>
+
+              <span class="absolute top-3 right-3 inline-flex items-center gap-1.5 bg-emerald-500 text-white text-[11px] font-extrabold px-2.5 py-1 rounded-md shadow-xs">
+                <span class="w-1.5 h-1.5 rounded-full bg-white animate-pulse"></span>
+                Tersedia
+              </span>
+            </div>
+
+            <div class="p-4 sm:p-5 flex-1 flex flex-col justify-between">
+              <div>
+                <span class="block text-[11px] font-bold uppercase tracking-wider text-amber-600 mb-0.5">
+                  ${car.category}
+                </span>
+
+                <h3 onclick="openBookingModal('${car.id}')" class="text-base sm:text-lg font-extrabold text-navy-900 hover:text-navy-700 leading-snug cursor-pointer">
+                  ${car.name}
+                </h3>
+
+                <div class="flex flex-wrap items-center gap-x-3.5 gap-y-1.5 mt-2.5 text-xs font-medium text-slate-600">
+                  <span class="inline-flex items-center gap-1.5">
+                    <i class="fa-solid fa-users text-slate-400"></i>
+                    <span>${car.seats} Kursi</span>
+                  </span>
+                  <span class="inline-flex items-center gap-1.5">
+                    <i class="fa-solid fa-gears text-slate-400"></i>
+                    <span>${car.transmissionText}</span>
+                  </span>
+                  <span class="inline-flex items-center gap-1.5">
+                    <i class="fa-solid fa-gas-pump text-slate-400"></i>
+                    <span>${car.fuel}</span>
+                  </span>
+                </div>
+              </div>
+
+              <div class="mt-4 pt-3.5 border-t border-slate-100 flex items-center justify-between gap-2">
+                <div>
+                  <div class="flex items-baseline gap-1">
+                    <span class="text-lg sm:text-xl font-extrabold text-navy-900">${formatRupiah(car.pricePerDay)}</span>
+                    <span class="text-[11px] font-semibold text-slate-500">/24 jam</span>
+                  </div>
+                </div>
+
+                <button
+                  type="button"
+                  onclick="openBookingModal('${car.id}')"
+                  class="inline-flex items-center gap-1.5 bg-navy-900 hover:bg-amber-500 text-white hover:text-navy-950 active:scale-[0.98] font-extrabold text-xs uppercase tracking-wider px-3.5 py-2.5 rounded-lg transition-all cursor-pointer shrink-0">
+                  <span>Booking Unit</span>
+                  <i class="fa-solid fa-chevron-right text-[10px]"></i>
+                </button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      grid.scrollLeft = 0;
+      setupFleetCarousel();
+    }
+
+    // ==================== 3. MOBILE SERVICE BANNER SWITCHER ====================
+    function switchMobileServiceBanner(mode) {
+      const btnDriver = document.getElementById('serviceSwitchDriver');
+      const btnSelf = document.getElementById('serviceSwitchSelf');
+      const cardDriver = document.getElementById('bannerCardDriver');
+      const cardSelf = document.getElementById('bannerCardSelf');
+
+      if (mode === 'driver') {
+        btnDriver.className = 'py-2.5 px-3 rounded-lg text-xs font-extrabold uppercase tracking-wider bg-navy-900 text-amber-400 shadow-xs transition-all cursor-pointer';
+        btnSelf.className = 'py-2.5 px-3 rounded-lg text-xs font-extrabold uppercase tracking-wider text-slate-600 hover:text-navy-900 transition-all cursor-pointer';
+
+        cardDriver.classList.remove('hidden');
+        cardDriver.classList.add('flex');
+        cardSelf.classList.add('hidden');
+        cardSelf.classList.remove('flex');
+      } else {
+        btnSelf.className = 'py-2.5 px-3 rounded-lg text-xs font-extrabold uppercase tracking-wider bg-navy-900 text-amber-400 shadow-xs transition-all cursor-pointer';
+        btnDriver.className = 'py-2.5 px-3 rounded-lg text-xs font-extrabold uppercase tracking-wider text-slate-600 hover:text-navy-900 transition-all cursor-pointer';
+
+        cardSelf.classList.remove('hidden');
+        cardSelf.classList.add('flex');
+        cardDriver.classList.add('hidden');
+        cardDriver.classList.remove('flex');
+      }
+    }
+
+    // ==================== 4. GALLERY (MOBILE FEATURED + SWIPEABLE THUMBNAILS, DESKTOP GRID & LIGHTBOX) ====================
+    function renderGallerySection() {
+      const desktopGrid = document.getElementById('galleryGridDesktop');
+      if (desktopGrid) {
+        desktopGrid.innerHTML = galleryData.map((item, idx) => {
+          const fallbackUri = getFallbackCarSvg(item.title, item.tag);
+          return `
+            <figure
+              onclick="openGalleryLightbox(${idx})"
+              class="relative rounded-2xl overflow-hidden bg-navy-900 border border-slate-200 shadow-card hover:shadow-soft aspect-[16/10] cursor-pointer group">
+              <img
+                src="${item.image}"
+                alt="${item.title}"
+                loading="lazy"
+                onerror="this.onerror=null; this.src='${fallbackUri}';"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+              <div class="absolute inset-0 bg-gradient-to-t from-navy-950/90 via-navy-950/25 to-transparent"></div>
+
+              <span class="absolute top-3 right-3 w-8 h-8 rounded-full bg-navy-900/75 backdrop-blur-xs text-white flex items-center justify-center text-xs border border-white/15 group-hover:bg-amber-500 group-hover:text-navy-950 transition-colors">
+                <i class="fa-solid fa-magnifying-glass-plus"></i>
+              </span>
+
+              <figcaption class="absolute bottom-3.5 left-4 right-4 text-white">
+                <span class="inline-block text-[10px] font-extrabold uppercase tracking-wider text-amber-400 mb-0.5">
+                  ${item.tag}
+                </span>
+                <h3 class="text-base font-extrabold leading-snug">
+                  ${item.title}
+                </h3>
+                <p class="text-xs text-slate-300 line-clamp-1 mt-0.5">
+                  ${item.desc}
+                </p>
+              </figcaption>
+            </figure>
+          `;
+        }).join('');
+      }
+
+      updateMobileGalleryPreview(0);
+    }
+
+    function updateMobileGalleryPreview(index) {
+      activeGalleryIndex = index;
+      const item = galleryData[index];
+      const fallbackUri = getFallbackCarSvg(item.title, item.tag);
+
+      const featuredImg = document.getElementById('mobileGalleryFeaturedImg');
+      if (featuredImg) {
+        featuredImg.onerror = function () {
+          this.onerror = null;
+          this.src = fallbackUri;
+        };
+        featuredImg.src = item.image;
+      }
+
+      const tagEl = document.getElementById('mobileGalleryFeaturedTag');
+      const titleEl = document.getElementById('mobileGalleryFeaturedTitle');
+      const descEl = document.getElementById('mobileGalleryFeaturedDesc');
+
+      if (tagEl) tagEl.textContent = `${item.tag} (${index + 1}/${galleryData.length})`;
+      if (titleEl) titleEl.textContent = item.title;
+      if (descEl) descEl.textContent = item.desc;
+
+      const thumbsWrap = document.getElementById('mobileGalleryThumbs');
+      if (thumbsWrap) {
+        thumbsWrap.innerHTML = galleryData.map((thumb, idx) => {
+          const thumbFallback = getFallbackCarSvg(thumb.title, thumb.tag);
+          const isActive = idx === index;
+          return `
+            <button
+              type="button"
+              id="galleryThumbBtn-${idx}"
+              onclick="updateMobileGalleryPreview(${idx})"
+              aria-label="Lihat foto ${thumb.title}"
+              class="relative w-14 h-14 shrink-0 snap-start rounded-xl overflow-hidden bg-navy-900 transition-all cursor-pointer ${isActive ? 'ring-2 ring-amber-500 ring-offset-2 scale-[1.03]' : 'opacity-65 hover:opacity-100'}">
+              <img
+                src="${thumb.image}"
+                alt="${thumb.title}"
+                loading="lazy"
+                onerror="this.onerror=null; this.src='${thumbFallback}';"
+                class="w-full h-full object-cover" />
+            </button>
+          `;
+        }).join('');
+
+        const activeBtn = document.getElementById(`galleryThumbBtn-${index}`);
+        if (activeBtn) {
+          activeBtn.scrollIntoView({behavior: 'smooth', inline: 'center', block: 'nearest'});
+        }
+      }
+    }
+
+    function openGalleryLightbox(index) {
+      activeGalleryIndex = index;
+      updateGalleryLightboxContent();
+
+      const modal = document.getElementById('galleryModal');
+      const floatingWa = document.getElementById('floatingWaBtn');
+      modal.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+      if (floatingWa) floatingWa.classList.add('hidden');
+    }
+
+    function closeGalleryLightbox() {
+      const modal = document.getElementById('galleryModal');
+      const floatingWa = document.getElementById('floatingWaBtn');
+      modal.classList.add('hidden');
+      document.body.style.overflow = '';
+      if (floatingWa) floatingWa.classList.remove('hidden');
+    }
+
+    function navigateGalleryLightbox(delta) {
+      activeGalleryIndex = (activeGalleryIndex + delta + galleryData.length) % galleryData.length;
+      updateGalleryLightboxContent();
+      updateMobileGalleryPreview(activeGalleryIndex);
+    }
+
+    function updateGalleryLightboxContent() {
+      const item = galleryData[activeGalleryIndex];
+      const fallbackUri = getFallbackCarSvg(item.title, item.tag);
+      const imgEl = document.getElementById('galleryModalImg');
+
+      imgEl.onerror = function () {
+        this.onerror = null;
+        this.src = fallbackUri;
+      };
+      imgEl.src = item.image;
+
+      document.getElementById('galleryModalCounter').textContent = `Dokumentasi ${activeGalleryIndex + 1} / ${galleryData.length}`;
+      document.getElementById('galleryModalTag').textContent = item.tag;
+      document.getElementById('galleryModalTitle').textContent = item.title;
+      document.getElementById('galleryModalDesc').textContent = item.desc;
+    }
+
+    // Touch swipe support inside Gallery Lightbox on mobile
+    (function bindGalleryLightboxSwipe() {
+      let touchStartX = 0;
+      const stage = document.getElementById('galleryLightboxStage');
+      if (!stage) return;
+
+      stage.addEventListener('touchstart', (e) => {
+        touchStartX = e.changedTouches[0].screenX;
+      }, {passive: true});
+
+      stage.addEventListener('touchend', (e) => {
+        const diff = e.changedTouches[0].screenX - touchStartX;
+        if (Math.abs(diff) > 45) {
+          navigateGalleryLightbox(diff < 0 ? 1 : -1);
+        }
+      }, {passive: true});
+    })();
+
+    // Filter Fleet Category Tabs
+    function filterFleet(category) {
+      filterState.category = category;
+      document.getElementById('heroCategorySelect').value = category;
+
+      document.querySelectorAll('.category-tab').forEach((btn) => {
+        const isSelected = btn.getAttribute('data-category') === category;
+        if (isSelected) {
+          btn.className = 'category-tab shrink-0 pb-2.5 text-xs sm:text-sm font-extrabold uppercase tracking-wider border-b-2 border-amber-500 text-navy-900 transition-all cursor-pointer';
+        } else {
+          btn.className = 'category-tab shrink-0 pb-2.5 text-xs sm:text-sm font-bold uppercase tracking-wider border-b-2 border-transparent text-slate-500 hover:text-navy-900 transition-all cursor-pointer';
+        }
+      });
+
+      renderFleetCards();
+    }
+
+    // Hero Multi-Filter Bar Handler
+    function handleHeroFilter(event) {
+      event.preventDefault();
+      const selectedCat = document.getElementById('heroCategorySelect').value;
+      const selectedService = document.getElementById('heroServiceSelect').value;
+      const selectedTrans = document.getElementById('heroTransmissionSelect').value;
+      const selectedMaxPrice = document.getElementById('heroMaxPriceSelect').value;
+
+      preferredService = selectedService;
+      document.getElementById('activeServiceText').textContent = selectedService;
+
+      filterState.category = selectedCat;
+      filterState.transmission = selectedTrans;
+      filterState.maxPrice = selectedMaxPrice;
+
+      document.querySelectorAll('.category-tab').forEach((btn) => {
+        const isSelected = btn.getAttribute('data-category') === selectedCat;
+        if (isSelected) {
+          btn.className = 'category-tab shrink-0 pb-2.5 text-xs sm:text-sm font-extrabold uppercase tracking-wider border-b-2 border-amber-500 text-navy-900 transition-all cursor-pointer';
+        } else {
+          btn.className = 'category-tab shrink-0 pb-2.5 text-xs sm:text-sm font-bold uppercase tracking-wider border-b-2 border-transparent text-slate-500 hover:text-navy-900 transition-all cursor-pointer';
+        }
+      });
+
+      renderFleetCards();
+
+      const armadaSection = document.getElementById('armada');
+      if (armadaSection) {
+        armadaSection.scrollIntoView({behavior: 'smooth'});
+      }
+    }
+
+    function resetAllFilters() {
+      filterState = {
+        category: 'Semua',
+        transmission: 'Semua',
+        maxPrice: 'all'
+      };
+      document.getElementById('heroCategorySelect').value = 'Semua';
+      document.getElementById('heroTransmissionSelect').value = 'Semua';
+      document.getElementById('heroMaxPriceSelect').value = 'all';
+      filterFleet('Semua');
+    }
+
+    function openModalWithService(serviceType) {
+      preferredService = serviceType;
+      document.getElementById('activeServiceText').textContent = serviceType;
+      document.getElementById('heroServiceSelect').value = serviceType;
+      openBookingModal(fleetData[1].id);
+    }
+
+    // Mobile Navigation Drawer
+    function toggleMobileMenu() {
+      const drawer = document.getElementById('mobileMenuDrawer');
+      const icon = document.getElementById('mobileMenuIcon');
+      const isHidden = drawer.classList.contains('hidden');
+
+      if (isHidden) {
+        drawer.classList.remove('hidden');
+        icon.classList.remove('fa-bars');
+        icon.classList.add('fa-xmark');
+      } else {
+        drawer.classList.add('hidden');
+        icon.classList.remove('fa-xmark');
+        icon.classList.add('fa-bars');
+      }
+    }
+
+    function closeMobileMenu() {
+      const drawer = document.getElementById('mobileMenuDrawer');
+      const icon = document.getElementById('mobileMenuIcon');
+      drawer.classList.add('hidden');
+      icon.classList.remove('fa-xmark');
+      icon.classList.add('fa-bars');
+    }
+
+    // Booking Modal & Real-Time Calculator
+    function populateModalUnitOptions() {
+      const select = document.getElementById('modalUnitSelect');
+      select.innerHTML = fleetData.map(car => `
+        <option value="${car.id}">${car.name} — ${formatRupiah(car.pricePerDay)}/hari</option>
+      `).join('');
+    }
+
+    function openBookingModal(carId) {
+      const modal = document.getElementById('bookingModal');
+      const floatingWa = document.getElementById('floatingWaBtn');
+      const unitSelect = document.getElementById('modalUnitSelect');
+
+      if (carId) {
+        unitSelect.value = carId;
+      }
+
+      const serviceRadios = document.querySelectorAll('input[name="servicePackage"]');
+      serviceRadios.forEach((radio) => {
+        radio.checked = (radio.value === preferredService);
+      });
+
+      const dateInput = document.getElementById('startDateInput');
+      const todayStr = new Date().toISOString().split('T')[0];
+      dateInput.min = todayStr;
+      if (!dateInput.value) {
+        dateInput.value = todayStr;
+      }
+
+      handleModalUnitChange();
+
+      modal.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+      if (floatingWa) floatingWa.classList.add('hidden');
+    }
+
+    function closeBookingModal() {
+      const modal = document.getElementById('bookingModal');
+      const floatingWa = document.getElementById('floatingWaBtn');
+
+      modal.classList.add('hidden');
+      document.body.style.overflow = '';
+      if (floatingWa) floatingWa.classList.remove('hidden');
+    }
+
+    function handleModalUnitChange() {
+      const selectedId = document.getElementById('modalUnitSelect').value;
+      const car = fleetData.find(item => item.id === selectedId) || fleetData[0];
+
+      document.getElementById('modalTitle').textContent = `Booking ${car.name}`;
+      document.getElementById('modalUnitSpecs').textContent = `${car.category} • ${car.seats} Kursi • ${car.fuel}`;
+      document.getElementById('modalUnitBasePrice').textContent = `${formatRupiah(car.pricePerDay)}/hari`;
+
+      const radioMatic = document.getElementById('radioTransMatic');
+      const radioManual = document.getElementById('radioTransManual');
+      const labelMatic = document.getElementById('labelTransMatic');
+      const labelManual = document.getElementById('labelTransManual');
+      const hint = document.getElementById('transmissionHint');
+
+      const hasMatic = car.availableTransmissions.includes('Matic');
+      const hasManual = car.availableTransmissions.includes('Manual');
+
+      radioMatic.disabled = !hasMatic;
+      radioManual.disabled = !hasManual;
+
+      labelMatic.classList.toggle('cursor-not-allowed', !hasMatic);
+      labelMatic.classList.toggle('cursor-pointer', hasMatic);
+      labelManual.classList.toggle('cursor-not-allowed', !hasManual);
+      labelManual.classList.toggle('cursor-pointer', hasManual);
+
+      if (hasMatic && !hasManual) {
+        radioMatic.checked = true;
+        hint.textContent = 'Khusus transmisi Matic';
+      } else if (!hasMatic && hasManual) {
+        radioManual.checked = true;
+        hint.textContent = 'Khusus transmisi Manual';
+      } else {
+        hint.textContent = 'Tersedia Matic & Manual';
+      }
+
+      calculateTotal();
+    }
+
+    function adjustDuration(delta) {
+      const input = document.getElementById('durationInput');
+      let current = parseInt(input.value, 10) || 1;
+      current = Math.max(1, Math.min(60, current + delta));
+      input.value = current;
+      calculateTotal();
+    }
+
+    function updateAddressPlaceholder() {
+      const point = document.getElementById('pickupPointSelect').value;
+      const addrInput = document.getElementById('pickupAddressInput');
+
+      const placeholders = {
+        'Stasiun': 'Contoh: Stasiun Utama Pintu Selatan',
+        'Bandara': 'Contoh: Terminal Domestik Gate 2',
+        'Hotel': 'Contoh: Hotel Santika / Lobby Utama',
+        'Alamat Rumah': 'Contoh: Jl. Melati No. 15, Pusat Kota'
+      };
+      addrInput.placeholder = placeholders[point] || 'Masukkan detail lokasi penjemputan';
+    }
+
+    function calculateTotal() {
+      const selectedId = document.getElementById('modalUnitSelect').value;
+      const car = fleetData.find(item => item.id === selectedId) || fleetData[0];
+
+      const serviceRadio = document.querySelector('input[name="servicePackage"]:checked');
+      const serviceValue = serviceRadio ? serviceRadio.value : 'Lepas Kunci';
+      const isWithDriver = serviceValue === 'Mobil + Sopir';
+
+      const durationInput = document.getElementById('durationInput');
+      let days = parseInt(durationInput.value, 10);
+      if (isNaN(days) || days < 1) {
+        days = 1;
+      }
+
+      const unitSubtotal = car.pricePerDay * days;
+      const driverSubtotal = isWithDriver ? (DRIVER_DAILY_FEE * days) : 0;
+      const grandTotal = unitSubtotal + driverSubtotal;
+
+      document.getElementById('calcUnitLabel').textContent = `Sewa ${car.name} (${days} hari)`;
+      document.getElementById('calcUnitSubtotal').textContent = formatRupiah(unitSubtotal);
+
+      document.getElementById('calcDriverLabel').textContent = isWithDriver
+        ? `Jasa Sopir (${days} hari)`
+        : 'Jasa Sopir (Lepas Kunci)';
+      document.getElementById('calcDriverSubtotal').textContent = isWithDriver ? formatRupiah(driverSubtotal) : 'Rp0';
+
+      document.getElementById('calcGrandTotal').textContent = formatRupiah(grandTotal);
+    }
+
+    function formatIndonesianDate(dateString) {
+      if (!dateString) return '-';
+      const parts = dateString.split('-');
+      if (parts.length !== 3) return dateString;
+      const months = [
+        'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni',
+        'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'
+      ];
+      const year = parts[0];
+      const monthName = months[parseInt(parts[1], 10) - 1] || parts[1];
+      const day = parseInt(parts[2], 10);
+      return `${day} ${monthName} ${year}`;
+    }
+
+    function submitBookingToWhatsApp(event) {
+      event.preventDefault();
+
+      const selectedId = document.getElementById('modalUnitSelect').value;
+      const car = fleetData.find(item => item.id === selectedId) || fleetData[0];
+
+      const servicePackage = document.querySelector('input[name="servicePackage"]:checked')?.value || 'Lepas Kunci';
+      const transmission = document.querySelector('input[name="transmission"]:checked')?.value || car.availableTransmissions[0];
+      const startDate = document.getElementById('startDateInput').value;
+      const duration = parseInt(document.getElementById('durationInput').value, 10);
+      const pickupPoint = document.getElementById('pickupPointSelect').value;
+      const pickupAddress = document.getElementById('pickupAddressInput').value.trim();
+      const renterName = document.getElementById('renterNameInput').value.trim();
+      const renterPhone = document.getElementById('renterPhoneInput').value.trim();
+
+      if (!startDate) {
+        Swal.fire({
+          icon: 'warning',
+          title: 'Tanggal Belum Dipilih',
+          text: 'Silakan pilih tanggal mulai sewa terlebih dahulu.',
+          confirmButtonColor: '#0F172A'
+        });
+        return;
+      }
+
+      if (isNaN(duration) || duration < 1) {
+        Swal.fire({
+          icon: 'warning',
+          title: 'Durasi Tidak Valid',
+          text: 'Durasi sewa minimal adalah 1 hari.',
+          confirmButtonColor: '#0F172A'
+        });
+        return;
+      }
+
+      if (!pickupAddress) {
+        Swal.fire({
+          icon: 'warning',
+          title: 'Detail Alamat Kosong',
+          text: `Mohon isi detail lokasi/alamat penjemputan di ${pickupPoint}.`,
+          confirmButtonColor: '#0F172A'
+        });
+        return;
+      }
+
+      if (!renterName) {
+        Swal.fire({
+          icon: 'warning',
+          title: 'Nama Lengkap Wajib Diisi',
+          text: 'Silakan masukkan nama lengkap penyewa sesuai identitas.',
+          confirmButtonColor: '#0F172A'
+        });
+        return;
+      }
+
+      if (!renterPhone || renterPhone.replace(/\D/g, '').length < 9) {
+        Swal.fire({
+          icon: 'warning',
+          title: 'Nomor WhatsApp Tidak Valid',
+          text: 'Masukkan nomor WhatsApp aktif Anda (minimal 9 digit angka).',
+          confirmButtonColor: '#0F172A'
+        });
+        return;
+      }
+
+      const isWithDriver = servicePackage === 'Mobil + Sopir';
+      const dailyRateTotal = car.pricePerDay + (isWithDriver ? DRIVER_DAILY_FEE : 0);
+      const grandTotal = dailyRateTotal * duration;
+      const formattedDate = formatIndonesianDate(startDate);
+
+      const waMessage = [
+        `Halo Admin *Rental Mobil*, saya ingin melakukan reservasi sewa mobil dengan rincian berikut:`,
+        ``,
+        `*DATA PENYEWA*`,
+        `• Nama: ${renterName}`,
+        `• No. WhatsApp: ${renterPhone}`,
+        ``,
+        `*DETAIL ARMADA & LAYANAN*`,
+        `• Unit Mobil: *${car.name}* (${car.category})`,
+        `• Transmisi: ${transmission}`,
+        `• Paket Layanan: *${servicePackage}*`,
+        `• Tanggal Mulai: ${formattedDate}`,
+        `• Durasi Sewa: ${duration} Hari`,
+        `• Titik Jemput/Antar: ${pickupPoint} (${pickupAddress})`,
+        ``,
+        `*ESTIMASI BIAYA*`,
+        `• Tarif Unit: ${formatRupiah(car.pricePerDay)}/hari`,
+        isWithDriver ? `• Jasa Sopir: ${formatRupiah(DRIVER_DAILY_FEE)}/hari` : `• Jasa Sopir: Rp0 (Lepas Kunci)`,
+        `• *Total Estimasi (${duration} Hari): ${formatRupiah(grandTotal)}*`,
+        ``,
+        `Mohon informasi ketersediaan unit tersebut. Terima kasih!`
+      ].join('\n');
+
+      const waUrl = `https://wa.me/${ADMIN_WA_NUMBER}?text=${encodeURIComponent(waMessage)}`;
+
+      Swal.fire({
+        icon: 'success',
+        title: 'Rincian Pesanan Siap!',
+        html: `
+          <div class="text-left text-xs sm:text-sm bg-slate-50 p-3.5 rounded-xl border border-slate-200 space-y-1.5 mt-2">
+            <p><strong>Unit:</strong> ${car.name} (${transmission})</p>
+            <p><strong>Layanan:</strong> ${servicePackage}</p>
+            <p><strong>Jadwal:</strong> ${formattedDate} (${duration} Hari)</p>
+            <p><strong>Lokasi:</strong> ${pickupPoint} — ${pickupAddress}</p>
+            <p class="pt-1.5 border-t border-slate-200 text-navy-900 font-extrabold">
+              Total Estimasi: ${formatRupiah(grandTotal)}
+            </p>
+          </div>
+          <p class="text-xs text-slate-500 mt-3">Anda akan diarahkan ke WhatsApp Admin Rental Mobil.</p>
+        `,
+        showCancelButton: true,
+        confirmButtonText: '<i class="fa-brands fa-whatsapp mr-1.5"></i>Lanjut ke WhatsApp',
+        cancelButtonText: 'Ubah Data',
+        confirmButtonColor: '#10B981',
+        cancelButtonColor: '#64748B'
+      }).then((result) => {
+        if (result.isConfirmed) {
+          window.open(waUrl, '_blank', 'noopener,noreferrer');
+          closeBookingModal();
+        }
+      });
+    }
+
+    // Interactive Terms & Conditions Tab Switcher
+    function switchTermsTab(tabKey) {
+      const btnLepas = document.getElementById('tabBtnLepasKunci');
+      const btnSopir = document.getElementById('tabBtnDenganSopir');
+      const contentLepas = document.getElementById('termsContentLepasKunci');
+      const contentSopir = document.getElementById('termsContentDenganSopir');
+
+      if (tabKey === 'lepasKunci') {
+        btnLepas.className = 'min-h-[42px] py-2 px-3 rounded-lg text-xs sm:text-sm font-extrabold transition-all bg-navy-900 text-white shadow-sm cursor-pointer';
+        btnSopir.className = 'min-h-[42px] py-2 px-3 rounded-lg text-xs sm:text-sm font-extrabold transition-all text-slate-600 hover:text-navy-900 cursor-pointer';
+        contentLepas.classList.remove('hidden');
+        contentSopir.classList.add('hidden');
+      } else {
+        btnSopir.className = 'min-h-[42px] py-2 px-3 rounded-lg text-xs sm:text-sm font-extrabold transition-all bg-navy-900 text-white shadow-sm cursor-pointer';
+        btnLepas.className = 'min-h-[42px] py-2 px-3 rounded-lg text-xs sm:text-sm font-extrabold transition-all text-slate-600 hover:text-navy-900 cursor-pointer';
+        contentSopir.classList.remove('hidden');
+        contentLepas.classList.add('hidden');
+      }
+    }
+
+    // Render & Toggle FAQ Accordion
+    function renderFaqAccordion() {
+      const container = document.getElementById('faqContainer');
+      container.innerHTML = faqData.map((item, idx) => `
+        <div class="border border-slate-200 rounded-xl bg-white overflow-hidden transition-all shadow-2xs">
+          <button
+            type="button"
+            onclick="toggleFaq(${idx})"
+            aria-expanded="${idx === 0 ? 'true' : 'false'}"
+            class="w-full px-4 sm:px-5 py-3.5 sm:py-4 text-left flex items-center justify-between gap-3 font-bold text-xs sm:text-base text-navy-900 hover:bg-slate-50 transition-colors cursor-pointer">
+            <span>${item.question}</span>
+            <span id="faqIcon-${idx}" class="w-7 h-7 rounded-lg bg-slate-100 border border-slate-200 text-navy-900 flex items-center justify-center shrink-0 transition-transform duration-200 ${idx === 0 ? 'rotate-180 bg-navy-900 text-amber-400 border-navy-900' : ''}">
+              <i class="fa-solid fa-chevron-down text-xs"></i>
+            </span>
+          </button>
+          <div id="faqBody-${idx}" class="${idx === 0 ? '' : 'hidden'} px-4 sm:px-5 pb-4 pt-2 text-xs sm:text-sm text-slate-600 leading-relaxed border-t border-slate-100 bg-slate-50/50">
+            ${item.answer}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function toggleFaq(index) {
+      faqData.forEach((_, idx) => {
+        const body = document.getElementById(`faqBody-${idx}`);
+        const icon = document.getElementById(`faqIcon-${idx}`);
+        const isTarget = idx === index;
+
+        if (isTarget) {
+          const isCurrentlyHidden = body.classList.contains('hidden');
+          body.classList.toggle('hidden', !isCurrentlyHidden);
+          if (isCurrentlyHidden) {
+            icon.classList.add('rotate-180', 'bg-navy-900', 'text-amber-400', 'border-navy-900');
+          } else {
+            icon.classList.remove('rotate-180', 'bg-navy-900', 'text-amber-400', 'border-navy-900');
+          }
+        } else {
+          body.classList.add('hidden');
+          icon.classList.remove('rotate-180', 'bg-navy-900', 'text-amber-400', 'border-navy-900');
+        }
+      });
+    }
+
+    // Active Navigation Highlight on Scroll
+    function updateActiveNavLink() {
+      const sections = ['beranda', 'armada', 'paket-layanan', 'galeri', 'syarat', 'cara-booking', 'faq'];
+      const scrollPos = window.scrollY + 140;
+      let currentId = 'beranda';
+
+      sections.forEach((id) => {
+        const el = document.getElementById(id);
+        if (el && el.offsetTop <= scrollPos) {
+          currentId = id;
+        }
+      });
+
+      document.querySelectorAll('.nav-link').forEach((link) => {
+        const href = link.getAttribute('href').replace('#', '');
+        if (href === currentId) {
+          link.className = 'nav-link text-navy-900 border-b-2 border-amber-500 py-1';
+        } else {
+          link.className = 'nav-link hover:text-navy-700 py-1 transition-colors';
+        }
+      });
+    }
+
+    // Close modals when clicking backdrop or pressing Escape
+    document.getElementById('bookingModal').addEventListener('click', function (e) {
+      if (e.target === this || e.target === this.firstElementChild) {
+        closeBookingModal();
+      }
+    });
+
+    document.getElementById('galleryModal').addEventListener('click', function (e) {
+      if (e.target === this || e.target === this.firstElementChild) {
+        closeGalleryLightbox();
+      }
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') {
+        const bookingModal = document.getElementById('bookingModal');
+        const galleryModal = document.getElementById('galleryModal');
+        if (!bookingModal.classList.contains('hidden')) {
+          closeBookingModal();
+        }
+        if (!galleryModal.classList.contains('hidden')) {
+          closeGalleryLightbox();
+        }
+      } else if (!document.getElementById('galleryModal').classList.contains('hidden')) {
+        if (e.key === 'ArrowRight') navigateGalleryLightbox(1);
+        if (e.key === 'ArrowLeft') navigateGalleryLightbox(-1);
+      }
+    });
+
+    window.addEventListener('resize', syncHeaderSpacer);
+    window.addEventListener('scroll', updateActiveNavLink, {passive: true});
+
+    // Initialize Application on DOM Load
+    document.addEventListener('DOMContentLoaded', () => {
+      syncHeaderSpacer();
+      renderFleetCards();
+      renderGallerySection();
+      populateModalUnitOptions();
+      renderFaqAccordion();
+    });
+  </script>
+</body>
+
+</html>
